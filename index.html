@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf8ee"><title>DDL 人类行为研究所 · 生存模拟器</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf8ee"><title>DDL 人类行为研究所 · 任务进度模拟器</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo="><style>*{box-sizing:border-box}
 :root{--ink:#1b201d;--pop:#ff6034;--paper:#faf8ef;--green:#a4e1c8;--line:#cccbbf}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 'PingFang SC','Microsoft Yahei',sans-serif;min-height:100svh;display:flex;flex-direction:column}
@@ -195,13 +195,30 @@ input[type=range]{accent-color:#cd4820;cursor:pointer;padding:5px 0}
 #photoPreview img{display:block;max-width:100%;max-height:180px;margin:8px auto}
 .estimate{font-weight:700}
 </style>
-<body><header><div class="row wrap"><button class="brand" onclick="home()"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=" alt="">DDL 人类行为研究所</button><nav><button onclick="home()">实验大厅</button><button onclick="catalog()">人格图鉴</button><button onclick="historyView()">实验档案</button><button onclick="projectDesk()">我的日程</button></nav><button class="guide" onclick="guide()">说明书 <b>?</b></button></div></header>
+<body><header><div class="row wrap"><button class="brand" onclick="home()"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=" alt="">DDL 人类行为研究所</button><nav><button onclick="home()">首页</button><button onclick="catalog()">行为类型</button><button onclick="historyView()">实验档案</button><button onclick="projectDesk()">我的日程</button></nav><button class="guide" onclick="guide()">使用说明 <b>?</b></button></div></header>
 <aside id="evening" class="wrap" hidden></aside><main class="wrap"><div class="panel"><h2>正在打开实验大厅…</h2><p>如果一直停在这里，请从右上角菜单选择在浏览器打开，或复制网址到 Safari、Chrome。</p></div></main><dialog><button id="close" aria-label="关闭" onclick="this.parentElement.close()">×</button><article></article></dialog>
-<footer class="wrap row"><span>DDL LAB &nbsp; / &nbsp; EST. 2026</span><span>仅供趣味模拟 · 数据保存在本机</span></footer>
+<footer class="wrap row"><span>DDL LAB &nbsp; / &nbsp; EST. 2026</span><span>仅供行为模拟 · 数据保存在本机</span></footer>
 <script>// Paired trials: consume the same four draws on every calendar day, even after finishing.
 const Lab=(()=>{
-const axes=['启动力','自律性','专注力','抗压性','爆发力','打磨倾向','规划力','协作力']
-const types=['明日复明日','终稿收藏家','绝境赌徒','死线战神','佛系观察员','像素级纠结王','夜行冲刺手','压线艺术家','开局猛将','需求发明家','救火队长','团队救世主','人形永动机','细节侦探','赛博诸葛亮','全栈卷王']
+const axes=['启动力','自律性','专注力','抗压性','临期提速','打磨倾向','规划力','协作力']
+const types=[
+ "灵活起步型",
+ "反复修订型",
+ "临期集中型",
+ "临期精修型",
+ "慢热稳进型",
+ "稳步打磨型",
+ "后程提速型",
+ "后程精修型",
+ "快速起步型",
+ "边做边改型",
+ "短程冲刺型",
+ "集中修订型",
+ "持续推进型",
+ "分段精修型",
+ "稳进提速型",
+ "全程精修型"
+]
 function profile(s){
  const [start,routine,focus,calm,boost,polish,plan,team]=s.map(x=>x/100)
  const code=8*(start>=.5)+4*((routine+focus)>=1)+2*((calm+boost)>=1)+(polish>=.5)
@@ -536,7 +553,7 @@ if(typeof module!=='undefined')module.exports=Priority
 </script><script>// A frame is an observed state. Never invent entries between two visits.
 const Trajectory=(()=>{
  const P=typeof module==='object'?require('./planner'):Planner
- const labels=['立即处理','提前安排','尽快简办','有空再做']
+ const labels=['优先处理','提前安排','尽快处理','暂缓处理']
  function capture(result,budget,day){
   const points=result.selected.map(project=>{
    const p=result.list.find(t=>t.id===project.id)||project
@@ -607,11 +624,11 @@ function drawTimeline(result){
  const labels=[...Trajectory.labels,'已完成','到期未达标']
  const color=p=>p.group===4?'#126651':p.risk>=5000?'#c74024':p.risk>=2000?'#905300':'#126651'
  root.innerHTML=`<section class="orbit">
- <div class="row orbHead"><h3>灾难迁移轨迹</h3><button class="orbMode"></button></div>
+ <div class="row orbHead"><h3>任务优先级变化</h3><button class="orbMode"></button></div>
  <p class="note orbStatus"></p>
  <div class="orbGrid"><div>
  <div class="orbPlot"></div>
- <div class="orbKey"><span>气泡越大，工时越多</span><span>延期风险</span><b>低</b><b>中</b><b>高</b></div>
+ <div class="orbKey"><span>气泡大小表示工作量</span><span>延期风险</span><b>低</b><b>中</b><b>高</b></div>
  </div><div class="orbSide">
  <div class="orbChoices"></div><div class="orbInfo"></div>
  </div></div>
@@ -650,8 +667,8 @@ function drawTimeline(result){
   <rect x="46" y="35" width="360" height="99" fill="#cdeee0"/><rect x="406" y="35" width="120" height="99" fill="#ffd3bf"/>
   <rect x="46" y="134" width="360" height="231" fill="#efefe8"/><rect x="406" y="134" width="120" height="231" fill="#ffedbd"/>
   <g font-size="17" font-weight="bold" fill="#52564d">
-  <text x="57" y="87">② 提前安排</text><text x="416" y="87">① 立即做</text>
-  <text x="57" y="343">④ 有空再做</text><text x="416" y="343">③ 简办</text></g>
+  <text x="57" y="87">② 提前安排</text><text x="416" y="87">① 优先处理</text>
+  <text x="57" y="343">④ 暂缓处理</text><text x="416" y="343">③ 尽快处理</text></g>
   <path d="M406 35V365M46 134H526" stroke="#686c5c" stroke-width="2" stroke-dasharray="6 5"/>
   <path d="M46 35V365H526" fill="none" stroke="#222821" stroke-width="2"/>
   <g font-size="18" fill="#30342f"><text x="46" y="18">重要性 ↑</text><text x="445" y="425">紧迫性 →</text>
@@ -674,9 +691,9 @@ function drawTimeline(result){
   <div class="orbStats"><div>紧迫性<b>${p.x.toFixed(1)}</b></div><div>重要性<b>${p.y}</b></div><div>${p.group>3?'结果':'延期风险'}<b>${p.group>3?(p.group===4?'达标':'未达标'):(p.risk/100).toFixed(1)+'%'}</b></div></div>
   <p>${diff} ${why}</p>${p.next?'<p class="orbNext">下一步 · '+safe(p.next)+'</p>':''}`
   slider.value=idx
-  el('.orbDate').textContent=(demo?'示例第 '+(idx+1)+' 天':Planner.date(f.day))+' · '+(demo?'模拟进度':p.checked?'打卡后':'计划快照')
+  el('.orbDate').textContent=(demo?'示例第 '+(idx+1)+' 天':Planner.date(f.day))+' · '+(demo?'模拟进度':p.checked?'记录进度后':'计划记录')
   el('.orbCount').textContent=(idx+1)+' / '+frames.length
-  el('.orbStatus').textContent=(demo?'演示数据 · 课设共 16 小时，前两天没开工。不会写入你的日程。':(idx<frames.length-1?'历史快照 · 下方日程仍为当前计划。':frame.points.length?'当前计划 · 点击气泡或项目名查看变化。':'最近一次历史记录 · 当前没有已选项目。'))+(!deskSaved?' 浏览器无法保存，关闭后会丢失。':'')
+  el('.orbStatus').textContent=(demo?'演示数据 · 课程设计预计需要 16 小时，前两天尚未开始。回放不影响你的日程。':(idx<frames.length-1?'历史记录 · 下方日程仍为当前计划。':frame.points.length?'当前计划 · 点击气泡或项目名查看变化。':'最近一次历史记录 · 当前没有已选项目。'))+(!deskSaved?' 浏览器无法保存，关闭后会丢失。':'')
  }
  function start(){
   stop()
@@ -693,7 +710,7 @@ function drawTimeline(result){
   idx=demo?0:frames.length-1;pick=null
   slider.max=frames.length-1
   slider.disabled=play.disabled=frames.length===1
-  mode.textContent=demo?'返回我的记录':'看 7 天示例 ↗'
+  mode.textContent=demo?'返回我的记录':'播放 7 天示例 ↗'
   mode.hidden=!history.length
   paint()
  }
@@ -707,7 +724,7 @@ function drawTimeline(result){
 const Review=(()=>{
  function status(hours,target){
   if(!target)return hours?'提前完成量':'未安排'
-  return !hours?'没做':hours<target?'部分完成':hours===target?'已完成':'超额完成'
+  return !hours?'未完成':hours<target?'部分完成':hours===target?'已完成':'超额完成'
  }
  function validate(rows,values,prior){
   if(values.length!==rows.length||values.some((v,i)=>!Number.isInteger(v*2)||v<0||v>rows[i].left))return '请按半小时填写，且不超过剩余工时。'
@@ -783,23 +800,23 @@ function jointReport(result){
  const planned=logged.reduce((n,p)=>n+p.logs[now].plan,0)
  const missedDaily=logged.filter(p=>p.daily&&p.logs[now].total<p.logs[now].plan)
  const first=rows[0]?.slots[0]
- const tip=profile.delay>.36?'容易推迟开工，先给第一步留 10 分钟。':profile.focus<.7?'容易被打断，先关通知，给自己 25 分钟。':profile.rework>.36?'容易反复打磨，先完成一版，再统一修改。':'专注表现稳定，把第一段完整时间留给最难的步骤。'
+ const tip=profile.delay>.36?'先安排 10 分钟，完成第一步。':profile.focus<.7?'容易被打断，先关通知，给自己 25 分钟。':profile.rework>.36?'容易反复打磨，先完成一版，再统一修改。':'专注表现稳定，把第一段完整时间留给最难的步骤。'
  const gap=rows.reduce((sum,r)=>sum+Math.max(0,r.used-budget),0)
  const names=new Map(projects.map(p=>[p.id,p.name]))
- const advice=!rows.length?(success?'所有选中任务都已完成，今天可以收工了。':'本轮已经截止，仍有任务没有达标。可回项目列表调整截止日。'):gap>1e-8?'按均摊计划，超出每日总预算的工时共 '+hoursLabel(gap)+' 放不下。试试减少任务或延后截止日期。':
- success<8000?'纸面上排得下，但分心和返工可能挤掉最后的余量。':'时间有余量，优先保住每天的固定任务。'
+ const advice=!rows.length?(success?'已完成所有选中的任务。':'本轮已经截止，仍有任务没有达标。可回项目列表调整截止日。'):gap>1e-8?'按当前排期，各天超出可用时间的部分合计 '+hoursLabel(gap)+'。建议减少任务或调整截止日期。':
+ success<8000?'计划用时在预算内，但分心或返工可能导致延期。':'时间较充裕，建议优先完成每日固定任务。'
  show(`<section class="section joint">
- <div class="row"><span class="mark">我的日程 / ${person.sample?'示例':'我的'}人格 · ${Lab.profile(person.scores).type}</span>
+ <div class="row"><span class="mark">我的日程 / ${person.sample?'示例':'我的'}画像 · ${Lab.profile(person.scores).type}</span>
  <button onclick="projectDesk()">← 项目列表</button></div>
- <h2>${rows.length?'一万个你，'+success.toLocaleString('zh-CN')+(logged.length?' 个按时完成剩余计划。':' 个全交了。'):'本轮结算'}</h2>
- ${logged.length?`<div class="recap"><b>今日已登记 · 完成 ${hoursLabel(actual)} / 计划 ${hoursLabel(planned)}</b><span>${missedDaily.length?safe(missedDaily.map(p=>p.name).join('、'))+' 今日未达标，已记录。每日任务不累加到明天。':actual===0?'今天的进度条，主打一个情绪稳定。':actual>=planned?'今天的你，没给明天的你加班。':'差了 '+hoursLabel(planned-actual)+'，剩余日程已更新。'}</span><button onclick="logBook()">打卡记录 ↗</button></div>`:''}
+ <h2>${rows.length?'10,000 次模拟中，'+success.toLocaleString('zh-CN')+(logged.length?' 次按时完成剩余计划。':' 次按时完成全部项目。'):'本轮结果'}</h2>
+ ${logged.length?`<div class="recap"><b>今日已登记 · 完成 ${hoursLabel(actual)} / 计划 ${hoursLabel(planned)}</b><span>${missedDaily.length?safe(missedDaily.map(p=>p.name).join('、'))+' 今日未达标，已记录。每日任务不累加到明天。':actual===0?'今日暂无进展，剩余日程已更新。':actual>=planned?'今日完成量已达到计划。':'距离今日计划还差 '+hoursLabel(planned-actual)+'，剩余日程已更新。'}</span><button onclick="logBook()">进度记录 ↗</button></div>`:''}
  <div id="deskMatrix"></div>
  <div class="lab"><div class="dark">
  <div class="row"><strong>${logged.length&&rows.length?'剩余计划按时完成率':'全部按时完成'}</strong><small>${projects.length} 个项目 · 每天共 ${hoursLabel(budget)}</small></div>
- <div class="chance">${pct(success)}</div><p>${advice}</p><div class="actions">${rows.length&&start===Planner.today()?'<button class="btn primary" onclick="checkIn()">今日收工 →</button>':'<button class="btn" onclick="logBook()">查看打卡记录</button>'}</div>
+ <div class="chance">${pct(success)}</div><p>${advice}</p><div class="actions">${rows.length&&start===Planner.today()?'<button class="btn primary" onclick="checkIn()">今日复盘 →</button>':'<button class="btn" onclick="logBook()">查看进度记录</button>'}</div>
  ${results.map(r=>`<div class="prob"><div class="row"><strong>${safe(names.get(r.id))}</strong><b>${pct(r.count)}</b></div><div class="track"><div style="width:${r.count/100}%"></div></div>${projectDelta(projects.find(p=>p.id===r.id),now,r.count)}</div>`).join('')}
- <div class="coach"><b>${profile.type} · 赶工建议</b><p>${tip}</p><small>模型专注率 ${Math.round(profile.focus*100)}% · 返工率 ${Math.round(profile.rework*100)}% · 仅供模拟</small></div>
- <details><summary>联合完成率怎么算？</summary>每次模拟只有一个你，所有项目共享时间、开工状态和当天效率。先按四象限顺序分配当天计划量，余下时间再提前赶工，同象限先看期限，再看重要性、难度与负荷。每日项目当天到期，漏一天算未达标。最后两天的压力系数按整个计划计算。顺序项目已有进度则本轮视为已启动。仅预测剩余日期，往日漏做不追溯，已登记的截止日按实际结果结算。排期按剩余天数平均分配，以半小时为单位，余数优先排在前面。项目每日上限只影响模拟，模拟会计入分心、返工和压力。结果仅供参考。</details></div>
+ <div class="coach"><b>${profile.type} · 执行建议</b><p>${tip}</p><small>模型专注率 ${Math.round(profile.focus*100)}% · 返工率 ${Math.round(profile.rework*100)}% · 仅供模拟</small></div>
+ <details><summary>联合完成率怎么算？</summary>每次模拟中，所有项目共享时间、开工状态和当天效率。先按四象限顺序分配当天计划量，有余量时再推进后续任务，同象限先看期限，再看重要性、难度与负荷。每日项目当天到期，漏一天算未达标。最后两天的压力系数按整个计划计算。顺序项目已有进度则本轮视为已启动。仅预测剩余日期，往日漏做不追溯，已登记的截止日按实际结果结算。排期按剩余天数平均分配，以半小时为单位，余数优先排在前面。项目每日上限只影响模拟，模拟会计入分心、返工和压力。结果仅供参考。</details></div>
  <div class="panel"><span class="mark">每日排期 / ${rows.length} 天</span>
  ${first?`<h3>${start===now?'今天':'明天'}先做「${safe(first.step)}」</h3><p class="note">${safe(first.name)} · ${hoursLabel(first.hours)}，当天合计 ${hoursLabel(rows[0].used)}</p>`:'<h3>没有待排任务</h3>'}
  ${rows.map((r,i)=>`<details class="agenda" ${i===0?'open':''}><summary>${r.day===now?'今天 · ':r.day===now+1?'明天 · ':''}${Planner.date(r.day).slice(5)}　${hoursLabel(r.used)}</summary>
@@ -813,8 +830,8 @@ function jointReport(result){
 function projectDelta(p,now,current){
  const log=p.logs?.[now]
  if(log?.before==null)return '<small>'+(p.daily?'每天 ':'剩余 ')+hoursLabel(Planner.remaining(p))+'</small>'
- if(p.daily)return '<small>今日'+(log.total>=log.plan?'达标':log.total?'部分完成':'没做')+' · '+hoursLabel(log.total)+' / '+hoursLabel(log.plan)+(p.due>now?'。上方仅预测明天起的每日任务。':'。已截止。')+'</small>'
- return '<small>打卡时 '+changeLabel(log.before,log.after)+(log.after===current?'':' · 此后计划有调整')+'</small>'
+ if(p.daily)return '<small>今日'+(log.total>=log.plan?'达标':log.total?'部分完成':'未完成')+' · '+hoursLabel(log.total)+' / '+hoursLabel(log.plan)+(p.due>now?'。上方仅预测明天起的每日任务。':'。已截止。')+'</small>'
+ return '<small>记录时 '+changeLabel(log.before,log.after)+(log.after===current?'':' · 此后计划有调整')+'</small>'
 }
 let dayTimer
 function watchDate(d,report){
@@ -845,18 +862,18 @@ function projectDesk(source){
  items.forEach(p=>{if(p.due<now)p.checked=false})
  show(`<section class="section joint">
  <span class="mark">实验 002 / 联合排期</span>
- <h2>今天只有一个你。</h2>
- <p>勾选项目，共用每天的时间。打卡后自动重算概率，更新剩余日程。</p>
+ <h2>多项目日程</h2>
+ <p>勾选项目，共用每天的时间。记录进度后自动重算概率，更新剩余日程。</p>
  <div class="lab" style="margin-top:22px"><div class="panel">
  <div class="row"><strong>项目列表 · ${items.length}</strong><button onclick="editProject()">＋ 新项目</button></div>
- <button class="btn pasteLaunch" onclick="pasteTasks()">说说你要做的事 · 智能分析 ↗</button>
+ <button class="btn pasteLaunch" onclick="pasteTasks()">智能识别任务 ↗</button>
  ${items.map((p,i)=>`<div class="row comp project"><label><input type="checkbox" ${p.checked?'checked':''} onchange="workspace.items[${i}].checked=this.checked;keepDesk();previewDay()"><span>${safe(p.name)}<br><small>${p.daily?'每天':Planner.remaining(p)===0?'已完成':'剩余'} · ${hoursLabel(Planner.remaining(p))} · ${Planner.date(p.due)} ${p.due<now?'已过期':'截止'} ${p.logs?.[now]?' · 已登记':''}</small></span></label><button onclick="editProject(${i})">编辑</button></div>`).join('')||'<p style="margin:22px 0">先加一个项目，或试试同时赶课设和背单词。</p><button class="btn" onclick="demoProjects()">载入两个示例项目</button>'}
  ${records.length?'<details><summary>从实验档案添加，剩余天数从今天算</summary>'+records.map((t,i)=>'<button class="record" onclick="fromTrial(records['+i+'])">'+safe(t.name)+' · '+t.days+' 天</button>').join('')+'</details>':''}
  </div><div class="dark">
- <div class="row"><strong>${person.sample?'示例':'我的'}人格 · ${Lab.profile(person.scores).type}</strong><button onclick="quiz(0,true)">重新自测 ↗</button></div>
- <div id="previewDay" aria-live="polite"></div><form id="jointForm"><label>每天总共能拿出几小时？<input style="color:var(--ink);padding:10px" type="number" min="0.5" max="24" step="0.5" value="${safe(budget)}" required oninput="if(this.validity.valid){workspace.budget=+this.value;keepDesk();previewDay()}"></label>
+ <div class="row"><strong>${person.sample?'示例':'我的'}画像 · ${Lab.profile(person.scores).type}</strong><button onclick="quiz(0,true)">重新自测 ↗</button></div>
+ <div id="previewDay" aria-live="polite"></div><form id="jointForm"><label>每天可用时间（小时）<input style="color:var(--ink);padding:10px" type="number" min="0.5" max="24" step="0.5" value="${safe(budget)}" required oninput="if(this.validity.valid){workspace.budget=+this.value;keepDesk();previewDay()}"></label>
  <p class="note">模拟时所有项目共用这份预算。排期时按剩余天数均摊顺序任务，每日任务则每天重复。</p>
- <div class="actions"><button class="btn primary" ${items.length?'':'disabled'}>查看概率和日程 →</button><button type="button" onclick="checkIn()">今日收工</button><button type="button" onclick="logBook()">打卡记录</button></div></form>
+ <div class="actions"><button class="btn primary" ${items.length?'':'disabled'}>查看概率和日程 →</button><button type="button" onclick="checkIn()">今日复盘</button><button type="button" onclick="logBook()">进度记录</button></div></form>
  <small id="storage"></small></div></div><div id="deskMatrix"></div></section>`,3)
  $('#jointForm').onsubmit=e=>{e.preventDefault();forecast()}
  keepDesk()
@@ -906,7 +923,7 @@ function editProject(i=-1,p=workspace.items[i]){
   const values=f.getAll('hours')
   const steps=f.getAll('step').map((s,j)=>({name:s.trim(),hours:+values[j],credit:+$('#steps').children[j].dataset.credit}))
   if(steps.some(t=>t.credit>t.hours))return $('#hint').textContent='工时不能少于已完成的部分。'
-  if(p?.logs&&Object.keys(p.logs).length&&p.daily!==(f.get('mode')==='daily'))return $('#hint').textContent='已有打卡记录，请另建项目更换分类。'
+  if(p?.logs&&Object.keys(p.logs).length&&p.daily!==(f.get('mode')==='daily'))return $('#hint').textContent='已有进度记录，请另建项目更换分类。'
   if(!name||!steps.length||steps.some(t=>!t.name))return $('#hint').textContent='请填写项目和至少一个任务名称。'
   const item={name,steps,personalized:!!p?.personalized,learnable:false,rushDay:f.has('rush')?start:null,importance:+f.get('importance')/20,difficulty:+f.get('difficulty'),logs:p?.logs||{},cap:+f.get("cap"),due:Planner.day(f.get('due')),daily:f.get('mode')==='daily',checked:true,done:0,id:p?.id??Date.now()}
   if(i<0)workspace.items.push(item)
@@ -941,7 +958,7 @@ function addStep(t={name:'',hours:1}){
  sortMode()
 }
 function removeProject(i){
- pop(`<h3>移除「${safe(workspace.items[i].name)}」？</h3><p>该项目的打卡记录也会移除，原实验档案会保留。</p><button class="btn" onclick="workspace.items.splice(${i},1);projectDesk()">确认移除</button>`)
+ pop(`<h3>移除「${safe(workspace.items[i].name)}」？</h3><p>该项目的进度记录也会移除，原实验档案会保留。</p><button class="btn" onclick="workspace.items.splice(${i},1);projectDesk()">确认移除</button>`)
 }
 function sortMode(){
  const fixed=$('#editProject').elements.mode.value==='daily'
@@ -955,12 +972,12 @@ function forecast(){
 }
 function logBook(){
  const rows=workspace.items.flatMap(p=>Object.entries(p.logs||{}).map(([d,l])=>({d:+d,l,name:p.name,daily:p.daily}))).sort((a,b)=>b.d-a.d)
- pop('<h2>打卡记录</h2>'+(rows.map(({d,l,name,daily})=>`<div class="comp"><small>${Planner.date(d)} · ${safe(name)}</small><h3>${l.total===0?'今天没做':l.total>=l.plan?'🟢 达到计划':'🟡 部分完成'} · ${hoursLabel(l.total)}</h3>${l.actual?'实际用时 '+hoursLabel(l.actual)+'<br>':''}${daily||l.before==null?'':'<p>按时完成率 '+changeLabel(l.before,l.after)+'</p>'}${(l.review||l.entries).map(t=>safe(t.name)+(t.status?' · '+safe(t.status):'')+' '+hoursLabel(t.hours)).join('、')}</div>`).join('')||'<p>还没有打卡记录。</p>'))
+ pop('<h2>进度记录</h2>'+(rows.map(({d,l,name,daily})=>`<div class="comp"><small>${Planner.date(d)} · ${safe(name)}</small><h3>${l.total===0?'未完成':l.total>=l.plan?'达到计划':'部分完成'} · ${hoursLabel(l.total)}</h3>${l.actual?'实际用时 '+hoursLabel(l.actual)+'<br>':''}${daily||l.before==null?'':'<p>按时完成率 '+changeLabel(l.before,l.after)+'</p>'}${(l.review||l.entries).map(t=>safe(t.name)+(t.status?' · '+safe(t.status):'')+' '+hoursLabel(t.hours)).join('、')}</div>`).join('')||'<p>还没有进度记录。</p>'))
 }
 function checkIn(){
  const d=Planner.today()
  const items=workspace.items.filter(p=>p.checked&&!p.logs?.[d]&&p.due>=d)
- if(!items.length)return pop('<h3>没有待登记的项目</h3><p>勾选项目后再来。每个项目每天只能确认一次。</p><button class="btn" onclick="projectDesk()">项目列表</button>')
+ if(!items.length)return pop('<h3>没有待登记的项目</h3><p>请先勾选需要记录进度的项目。每个项目每天只能确认一次。</p><button class="btn" onclick="projectDesk()">项目列表</button>')
  const before=Planner.snapshot(workspace,d)
  const slots=before.rows.find(r=>r.day===d)?.slots||[]
  let rows=[]
@@ -972,7 +989,7 @@ function checkIn(){
    const target=slots.find(s=>s.id===p.id&&s.index===index)?.hours||0
    rows.push({p,t,left,target})
    const card=`<div class="closeTask" data-row="${rows.length-1}"><b>${safe(t.name)}</b><small>${target?'今日计划 '+hoursLabel(target):'提前做了？可选填'} · 最多 ${hoursLabel(left)}</small>
-   ${target?`<div class="closeOptions"><button type="button" data-choice="done" ${target>24?'disabled':''}>已完成</button><button type="button" data-choice="custom">${target>.5?'部分完成':'改工时'}</button><button type="button" data-choice="none">没做</button></div>`:''}
+   ${target?`<div class="closeOptions"><button type="button" data-choice="done" ${target>24?'disabled':''}>已完成</button><button type="button" data-choice="custom">${target>.5?'部分完成':'改工时'}</button><button type="button" data-choice="none">未完成</button></div>`:''}
    <label ${target?'hidden':''}>完成量（计划小时）<input name="amount" type="number" required min="0" max="${Math.min(24,left)}" step="0.5" value="0"></label>
    <small class="reviewStatus"></small></div>`
    if(!target){optional.push(card);return ''}
@@ -981,8 +998,8 @@ function checkIn(){
   return inputs?'<h3>'+safe(p.name)+'</h3>'+inputs+(p.learnable?'<label>实际用时（可选，用于校准下次估时）<input class="elapsed" type="number" min=".5" max="24" step=".5" placeholder="小时"></label>':'')+(optional.length?'<details><summary>提前做了其他步骤？（'+optional.length+'）</summary>'+optional.join('')+'</details>':''):''
  }).join('')
  if(!rows.length)return pop('<h3>所选任务都完成了。</h3>')
- pop(`<span class="mark">${Planner.date(d)} · 每日复盘</span><h2>今日收工</h2><p>按计划工时记录完成量。比如原计划 2 小时的任务已做完，实际花了 3 小时，选「已完成」，实际用时可另填 3 小时。</p>
- <form id="dailyLog"><div class="actions"><button type="button" id="fillPlan">全部按计划完成</button><button type="button" id="fillZero">今天都没做</button></div>${fields}<p id="reviewCount" aria-live="polite"></p><p role="alert" id="logHint"></p><div class="actions"><button class="btn primary">核对打卡</button></div></form>`)
+ pop(`<span class="mark">${Planner.date(d)} · 每日复盘</span><h2>今日复盘</h2><p>按计划工时记录完成量。比如原计划 2 小时的任务已做完，实际花了 3 小时，选「已完成」，实际用时可另填 3 小时。</p>
+ <form id="dailyLog"><div class="actions"><button type="button" id="fillPlan">全部按计划完成</button><button type="button" id="fillZero">全部未完成</button></div>${fields}<p id="reviewCount" aria-live="polite"></p><p role="alert" id="logHint"></p><div class="actions"><button class="btn primary">核对进度</button></div></form>`)
  const cards=[...document.querySelectorAll('.closeTask')].sort((a,b)=>+a.dataset.row- +b.dataset.row)
  const planned=rows.filter(r=>r.target).length
  function progress(){
@@ -1046,7 +1063,7 @@ function checkIn(){
   for(const [p,h] of actual)if(h)lines.push(safe(p.name)+' · 实际用时 '+hoursLabel(h))
   const form=e.target
   form.hidden=true;modal.scrollTop=0
-  form.insertAdjacentHTML('afterend',`<div id="confirmLog"><h3>${active.length} 个项目，共 ${hoursLabel(total)}</h3><p>${active.map(p=>safe(p.name)).join('、')}</p><p>${lines.join('<br>')||'今天什么都没干。'}</p><p>确认后今天锁定，包括 0 小时的项目。顺序任务剩余量重新均摊，每日任务明天重新开始。</p><div class="actions"><button class="btn primary" id="lockLog">确认并重新排期</button><button onclick="document.querySelector('#dailyLog').hidden=false;document.querySelector('#confirmLog').remove()">返回修改</button></div></div>`)
+  form.insertAdjacentHTML('afterend',`<div id="confirmLog"><h3>${active.length} 个项目，共 ${hoursLabel(total)}</h3><p>${active.map(p=>safe(p.name)).join('、')}</p><p>${lines.join('<br>')||'今日未记录完成量。'}</p><p>确认后今天锁定，包括 0 小时的项目。顺序任务剩余量重新均摊，每日任务明天重新开始。</p><div class="actions"><button class="btn primary" id="lockLog">确认并重新排期</button><button onclick="document.querySelector('#dailyLog').hidden=false;document.querySelector('#confirmLog').remove()">返回修改</button></div></div>`)
   $('#lockLog').onclick=()=>{
    if(Planner.today()!==d)return projectDesk()
    Trajectory.save(workspace,Trajectory.capture(before,workspace.budget,d))
@@ -1088,7 +1105,7 @@ function scoreInputs(p){
 function matrix(items,budget,start){
  if(!items.length)return ''
  const ranked=items.map(p=>({...Planner.rank(p,budget,start),p})).sort(Planner.order)
- const labels=['立即处理','提前安排','尽快简办','有空再做']
+ const labels=['优先处理','提前安排','尽快处理','暂缓处理']
  return `<section class="priorityBox"><div class="row"><h3>重要性 × 紧迫性</h3><small>${Planner.date(start)} · 按项目</small></div>
  <div class="axes"><span>重要性 ↑</span><div class="matrix">${[1,0,3,2].map(i=>{
   const group=ranked.filter(x=>x.quadrant===i)
@@ -1101,12 +1118,12 @@ function pasteTasks(){
  const base=location.origin==='https://ddl-laboratory.github.io'?'https://ddl-lab-api.ddl-laboratory-zjut.workers.dev':''
  const online=base.startsWith('https://')
  const connected=online||location.protocol==='http:'&&location.hostname==='127.0.0.1'&&['8747','8748'].includes(location.port)
- pop(`<h2>最近要忙些什么？</h2>
- <p class="note">一句话或整段通知都行，不用先想工时。先看估算，满意再导入。</p>
+ pop(`<h2>添加任务</h2>
+ <p class="note">输入待办或粘贴通知，核对预计工时和优先级后再导入。</p>
  <textarea id="pasteText" aria-label="粘贴任务内容" placeholder="${safe(pasteExample)}" rows="5"></textarea>
  <div class="photoBox" ${connected?'':'hidden'}><label>添加一张任务截图<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label><div id="photoPreview" hidden><img alt="待识别截图"><button type="button" id="removePhoto">移除图片</button></div><small id="service">正在检查 AI 服务…</small></div>
  <div class="actions analyzeActions"><button id="analyzeAI" class="btn primary" ${connected?'':'disabled'}>AI 分析</button><button id="parseAgain" class="btn">本地估算</button><button id="pasteDemo">试试示例</button></div>
- <small>${connected?'只有点击 AI 分析才会把文字、截图和日期发给模型。'+(online?'通过 Cloudflare 转发给 DeepSeek，使用脱敏网络标识限流。':'')+'请先遮挡姓名、学号等隐私。问卷分数和打卡记录留在本机。':'当前是静态版，使用本地估算。启动源码包内的本地服务后可用 AI。'}</small>
+ <small>${connected?'只有点击 AI 分析才会把文字、截图和日期发给模型。'+(online?'通过 Cloudflare 转发给 DeepSeek，使用脱敏网络标识限流。':'')+'请先遮挡姓名、学号等隐私。问卷分数和进度记录留在本机。':'当前是静态版，使用本地估算。启动源码包内的本地服务后可用 AI。'}</small>
  <p id="analysisSource" role="status"></p><div id="matrixPreview"></div>
  <p class="note" id="pasteState" role="status"></p><form id="batchForm"></form>`)
  const input=$('#pasteText'),state=$('#pasteState'),form=$('#batchForm'),today=Planner.today()
@@ -1155,7 +1172,7 @@ function pasteTasks(){
    chosen.push({rushDay:card.querySelector('[name=rush]').checked?today:null,name:card.querySelector('.pname').value,due:Planner.day(card.querySelector('.due').value),daily:card.querySelector('.mode').value==='daily',importance:+card.querySelector('[name=importance]').value/20,difficulty:+card.querySelector('[name=difficulty]').value,steps:[...card.querySelectorAll('input[type=number]')].map(el=>({hours:+el.value||0}))})
   }
   const total=chosen.reduce((n,p)=>n+Planner.remaining(p)*(p.daily?Math.max(1,p.due-today+1):1),0)
-  preview.innerHTML=chosen.length?'<div class="personalSummary"><strong>'+ (workspace.person.sample?'示例人格':'我的人格')+' · '+safe(Lab.profile(workspace.person.scores).type)+'</strong><br>'+chosen.length+' 个项目 · 含每日重复共 '+hoursLabel(total)+'<small>结合专注、返工和熟练度估算，采用 '+history.count+' 条实际耗时记录校准。已指定的工时保持不变。</small></div>'+matrix(chosen,workspace.budget,today):''
+  preview.innerHTML=chosen.length?'<div class="personalSummary"><strong>'+ (workspace.person.sample?'示例画像':'我的画像')+' · '+safe(Lab.profile(workspace.person.scores).type)+'</strong><br>'+chosen.length+' 个项目 · 含每日重复共 '+hoursLabel(total)+'<small>结合专注、返工和熟练度估算，采用 '+history.count+' 条实际耗时记录校准。已指定的工时保持不变。</small></div>'+matrix(chosen,workspace.budget,today):''
  }
  const update=()=>{
   const cards=[...form.querySelectorAll('fieldset')]
@@ -1282,35 +1299,53 @@ function show(html,nav=0){
  scrollTo(0,0)
 }
 function pop(html){$('article').innerHTML=html;modal.showModal();modal.scrollTop=0}
-function guide(){pop(`<h2>实验说明书</h2><p>花约 3 分钟回答 20 道题，或用示例档案直接开局。所有答案都在当前浏览器处理。联合排期支持多个项目，勾选项目后可登记今日完成量。每天登记有效工时，系统会按剩余工作量和剩余天数更新计划。</p><p>输入总工作量和每天可用时间，观察一万个你逐日推进。点阵中每个方块代表一条时间线，点击即可查看当天发生了什么。</p><p>在对照组里改变一项决定，观察按时完成率的差异。相同种子让每次对照遇到相同的随机数。</p><p>结果是给定假设下的模拟频率，不是心理诊断或真实履约保证。最近 20 次实验保存在本机，可在实验档案里清除。</p>`)}
-function home(){show(`<section class="hero"><div><span class="mark">实验 001 &nbsp; / &nbsp; DDL 生存模拟器</span>
-<h1>一万个你，<br>几个能<em>按时交？</em></h1>
-<p>测测你的拖延人格，让 10,000 个平行宇宙里的你<br>先替你赶一次作业。</p>
-<div class="actions"><button class="btn primary" onclick="quiz(0,true)">开始自测 ${arrow}</button><button class="btn" onclick="quick()">${icon('M13 2 4 14h7l-1 8 10-13h-8z')} 快速体验</button></div><button class="jointLink" onclick="projectDesk();pasteTasks()">粘贴待办或上传截图，帮我排期 →</button><br><button class="jointLink" onclick="projectDesk();document.querySelector('#deskMatrix').scrollIntoView()">看我的灾难迁移轨迹 ↘</button><br><button class="jointLink" onclick="projectDesk();checkIn()">今日收工 · 记录完成情况 →</button></div>
-<img src="${mascot}" alt="戴着 DDL 头带的小猫在闹钟旁拼命敲键盘"></section>
-<section class="flow">${['测拖延人格','算完成概率','生成日程','打卡重排'].map((s,i)=>`<div class="step">${icon(['M9 5H5v17h14V5h-4M9 2h6v5H9zM8 13l3 3 5-6','M3 5h18v15H3zM9 9a2 2 0 1 0 .01 0M6 17q3-6 6 0m3-7h3m-3 4h3','M12 2a10 10 0 1 0 .01 0M12 2c-6 5-6 15 0 20 6-5 6-15 0-20M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0','M12 22v-6q0-5-8-11m0 6V4h6m2 12q0-5 8-11m-6-1h6v7'][i])}<div><small>STEP 0${i+1}</small><strong>${s}</strong></div></div>`).join('')}</section>`)}
+function guide(){pop(`<h2>使用说明</h2><p>花约 3 分钟回答 20 道题，或使用示例档案快速体验。所有答案都在当前浏览器处理。联合排期支持多个项目，勾选项目后可登记今日完成量。每天登记有效工时，系统会按剩余工作量和剩余天数更新计划。</p><p>输入总工作量和每天可用时间，查看一万次模拟的进度变化。点阵中每个方块代表一条时间线，点击即可查看当天发生了什么。</p><p>在方案对比中，每次只调整一个条件。各方案使用同一组随机数，方便比较按时完成率。</p><p>模拟结果仅供规划参考，实际进度可能不同。最近 20 次实验保存在本机，可在实验档案里清除。</p>`)}
+function home(){show(`<section class="hero"><div><span class="mark">实验 001 &nbsp; / &nbsp; DDL 任务进度模拟器</span>
+<h1>按时完成，<br><em>有多大把握？</em></h1>
+<p>结合你的工作习惯和可用时间，<br>用 10,000 次模拟比较不同计划的完成率。</p>
+<div class="actions"><button class="btn primary" onclick="quiz(0,true)">开始自测 ${arrow}</button><button class="btn" onclick="quick()">${icon('M13 2 4 14h7l-1 8 10-13h-8z')} 快速体验</button></div><button class="jointLink" onclick="projectDesk();pasteTasks()">粘贴待办或上传截图 →</button><br><button class="jointLink" onclick="projectDesk();document.querySelector('#deskMatrix').scrollIntoView()">查看任务优先级变化 ↘</button><br><button class="jointLink" onclick="projectDesk();checkIn()">记录今日进度 →</button></div>
+<img src="${mascot}" alt="戴着 DDL 头带的小猫在闹钟旁打字"></section>
+<section class="flow">${['了解工作习惯','估算完成率','生成日程','更新进度'].map((s,i)=>`<div class="step">${icon(['M9 5H5v17h14V5h-4M9 2h6v5H9zM8 13l3 3 5-6','M3 5h18v15H3zM9 9a2 2 0 1 0 .01 0M6 17q3-6 6 0m3-7h3m-3 4h3','M12 2a10 10 0 1 0 .01 0M12 2c-6 5-6 15 0 20 6-5 6-15 0-20M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0','M12 22v-6q0-5-8-11m0 6V4h6m2 12q0-5 8-11m-6-1h6v7'][i])}<div><small>STEP 0${i+1}</small><strong>${s}</strong></div></div>`).join('')}</section>`)}
 const questions=[
-'周一布置了下周交的课设，你先做什么？|建仓库，跑个最小示例|今晚列个大纲|等群里先有人说话|下周的事下周说',
-'计划每天写两小时，你通常能坚持几天？|七天全勤|五六天|两三天|制定计划的那天',
-'刚打开电脑，朋友发来一个视频。|先开免打扰|收藏留到休息时看|就看这一个|回过神已经凌晨两点',
-'演示前一小时程序崩了，你会？|冷静切回稳定版|找人一起定位|慌张地反复重启|和报错窗口深情对视',
-'还剩最后一天，你的工作速度通常如何？|像开了倍速|明显快一些|跟平常差不多|越急越慢',
-'按钮比设计稿偏了两个像素，你会？|立即逐个校正|专门留时间调整|顺手修一下|能点就行',
-'上一次预估任务耗时，你猜得准吗？|几乎一样|相差约四分之一|实际用了两倍时间|我说很快，没说多快',
-'需要队友提供数据时，你怎么做？|先约定格式和时间|发消息说明需求|等做到那一步再问|希望对方能感应到',
-'接到一个陌生题目，多久会动手试？|当场试一遍|当天晚些时候|过几天再看|等截止提醒响起',
-'周末起床晚了，原计划被打乱。|直接从下一项接着做|调整后完成大部分|只做一件小事|下周一一定',
-'有一整晚写报告，通常怎么度过？|连贯写完再休息|定时集中写几段|边写边回消息|标签页开了二十个',
-'答辩突然提前两天，你的反应是？|划掉扩展功能，保住演示|紧张一会就恢复|先焦虑半天|不知道从哪开始',
-'倒计时最后两小时，你常能完成多少？|平常半天的量|比平时多一点|正常两小时的量|基本停摆',
-'已经通过测试的模块，你还会重写吗？|经常推翻重来|会重新整理结构|只修明显问题|通过就封存',
-'面对一周的任务，你一般如何安排？|拆小任务并留缓冲|设置几个节点|先定个大概顺序|想到哪做哪',
-'发现自己可能拖慢组内进度，你会？|马上同步并提出调整方案|及时告知组长|被问到才说|先潜水再努力',
-'新文档空白一片，你会？|先写最容易的一段|搭个标题框架|先找一套漂亮模板|等灵感主动联系我',
-'现实中的你多久检查一次进度？|每天固定时间|每两三天|收到提醒才看|提交时看一眼',
-'专注工作时手机通常放在哪？|另一个房间|背面朝上且静音|触手可及|就在手里',
-'上一次通宵赶工前，你的思路如何？|知道每一步该做什么|优先级基本明确|经常反复改主意|没赶过或记不清']
-const descriptions=['明天的你，已经接手了今天的全部工作。','文件夹里有七份最终版，交哪份还没定。','相信最后两小时会发生奇迹。','倒计时就是你的启动键。','开工讲缘分，开工之后倒很稳。','说好只改一个按钮，天亮了。','月亮上班，你也进入状态。','直到提交前一刻，仍在打磨最后一笔。','第一天很猛，记得给后面留点电。','做着做着，突然有了十个新点子。','开工快，临场也能顶住。','既能救场，又忍不住帮队友改格式。','不追爆发，靠稳定输出抵达终点。','你能看见别人忽略的每一个空格。','提前布局，最后一天还有一套备用方案。','提前做完，再把每处细节过一遍。']
+ "周一收到下周要交的课程设计，你通常先做什么？|当天就试做一个最小示例|晚上列出大纲|等小组讨论后再动手|下周再开始",
+ "如果计划每天学习两小时，一周里你通常能坚持几天？|七天|五到六天|两到四天|一天或更少",
+ "刚开始工作，朋友发来一段视频。你通常怎么做？|开启免打扰，继续工作|存下来，休息时再看|先看完这段再继续|看完后常会接着浏览其他内容",
+ "离演示还有一小时，程序突然崩溃。你通常会怎么处理？|先切回稳定版本|请队友一起排查|有些紧张，反复尝试重启|一时很难决定下一步",
+ "只剩最后一天时，你的工作速度通常有什么变化？|比平时快很多|稍快一些|基本不变|比平时慢",
+ "按钮的位置与设计稿相差两个像素，你会怎么做？|立即调整并检查其他按钮|留出时间统一调整|有时间就调整|功能正常就先保留",
+ "回想上一次任务，你对耗时的估计有多准确？|基本准确|相差约四分之一|实际耗时约为预计的两倍|当时没有具体估算",
+ "任务需要队友提供数据，你通常什么时候沟通？|开始前就约定格式和时间|开始后尽早说明需求|需要用到时再联系|等队友主动提供",
+ "接到一项陌生任务，你一般多久会开始尝试？|收到后就试|当天晚些时候|过几天|临近截止日",
+ "周末起床比预期晚，原计划被打乱。你通常怎么调整？|从当前时段的任务继续|调整计划，完成大部分任务|只完成一项小任务|推迟到下周",
+ "有一整晚可以写报告，你通常如何安排？|连续写完再休息|分几个时段专心写|写作时经常回复消息|频繁切换到其他事情",
+ "答辩突然提前两天，你通常如何应对？|迅速调整范围，优先保证演示|短暂紧张后重新安排|需要较长时间平复情绪|很难决定从哪里开始",
+ "截止前的两小时，你通常能完成多少工作？|相当于平时半天的量|比平时两小时稍多|与平时两小时相近|很少能取得进展",
+ "模块已经通过测试，你通常还会改动多少？|经常重新实现|会调整代码结构|只修复明显问题|保留当前版本",
+ "面对一周的任务，你一般如何安排？|拆分任务并预留机动时间|确定几个进度节点|大致排个顺序|根据当时的情况决定",
+ "发现自己的任务可能影响小组进度，你会怎么做？|马上说明情况并提出解决方案|及时告知组长|队友询问时再说明|先独自尝试追赶进度",
+ "面对一份空白文档，你通常会怎么开始？|先写最容易的一段|列出各级标题|先挑选合适的模板|等思路成熟后再写",
+ "你通常多久检查一次任务进度？|每天固定时间|每两三天|收到提醒时|准备提交时",
+ "需要专注时，你通常怎么放置手机？|放在另一个房间|静音并将屏幕朝下|放在手边|经常拿在手里",
+ "回想最近一次熬夜赶工，开始前你对任务顺序有多清楚？|每一步都很明确|基本清楚优先级|经常改变顺序|没有类似经历或记不清"
+]
+const descriptions=[
+ "你倾向于等思路清晰后再开始。先写下一个能在十分钟内完成的步骤。",
+ "你常在动笔前反复推敲细节。先写出初稿，再集中修改。",
+ "临近截止日时，你更容易集中精力。提前完成最不确定的一步，给最后检查留出时间。",
+ "时间紧迫时，你仍会仔细修改。先确定提交标准，再安排最后一轮校对。",
+ "你进入状态需要一些时间，开始后节奏较稳定。可以把准备工作安排在前一天。",
+ "开始后，你能长时间专注于细节。给每轮修改设一个结束时间。",
+ "你开始得较晚，但进入状态后能持续推进。提前试做一小段，估算剩余工时。",
+ "你习惯在后半程集中完善细节。先把必交部分做完，再安排优化。",
+ "你通常很快就能开始，后续节奏容易变化。第一天结束前，定好明天的第一步。",
+ "你习惯尽早动手，边做边调整。把新想法记下来，在固定时间统一评估。",
+ "你启动较快，临近截止日时更容易集中。中途安排一次进度检查，避免工作堆到最后。",
+ "你倾向于先做出初版，再集中修改。提前列出必须修改的内容，按影响大小排序。",
+ "你通常能早早开始，并保持稳定节奏。把复杂任务分到连续几天，留出检查时间。",
+ "你喜欢每完成一部分就检查细节。先确定每一部分的验收标准。",
+ "你能较早开始，临近截止日也能保持进度。可以把最后一段时间留给意外情况。",
+ "你习惯早做准备，持续改进成果。提前确定交付标准，避免重复修改。"
+]
 let answers=[],task
 function quiz(i,reset=false){
  if(reset)answers=[]
@@ -1323,8 +1358,8 @@ function quiz(i,reset=false){
 }
 function defaults(){return {name:'现代软件开发课程设计',work:16,hours:4,days:7,sample:true,seed:20261229,scores:[50,50,75,60,70,25,60,50]}}
 function quick(){task=defaults();setup()}
-function catalog(){show(`<section class="section"><span class="mark">PERSONALITY INDEX</span><h2>16 种 DDL 人格</h2><p>选一份档案，看看它的行为特征和开工建议。</p><br><div class="grid">${Lab.types.map((t,i)=>`<button class="tile" onclick="typeInfo(${i})"><small>NO. ${String(i+1).padStart(2,'0')}</small><img style="filter:hue-rotate(${i*23}deg)" src="${mascot}" alt="">${t}</button>`).join('')}</div></section>`,1)}
-function typeInfo(i){pop(`<span class="mark">档案 ${i+1}</span><h2>${Lab.types[i]}</h2><p>${descriptions[i]}</p><p>${[i&8?'主动开工':'慢热开工',i&4?'稳定专注':'状态波动',i&2?'压力驱动':'偏爱宽松节奏',i&1?'重视细节':'优先交付'].join(' · ')}</p><p>${i&8?'先定一个可演示的版本，':'今天先拿出十分钟启动，'}${i&1?'给润色设定时间上限。':'最后留出一轮验收时间。'}</p><button class="btn primary" onclick="quiz(0,true)">测测我自己</button>`)}
+function catalog(){show(`<section class="section"><span class="mark">WORK STYLES</span><h2>16 种工作习惯</h2><p>选择一种类型，了解常见行为和计划建议。</p><br><div class="grid">${Lab.types.map((t,i)=>`<button class="tile" onclick="typeInfo(${i})"><small>NO. ${String(i+1).padStart(2,'0')}</small><img style="filter:hue-rotate(${i*23}deg)" src="${mascot}" alt="">${t}</button>`).join('')}</div></section>`,1)}
+function typeInfo(i){pop(`<span class="mark">档案 ${i+1}</span><h2>${Lab.types[i]}</h2><p>${descriptions[i]}</p><p>${[i&8?'主动开工':'慢热开工',i&4?'稳定专注':'状态波动',i&2?'压力驱动':'偏爱宽松节奏',i&1?'重视细节':'优先交付'].join(' · ')}</p><p>${i&8?'先确定第一版的目标，':'先安排十分钟完成第一步，'}${i&1?'为修改预留固定时间。':'最后留出一轮验收时间。'}</p><button class="btn primary" onclick="quiz(0,true)">开始自测</button>`)}
 home()
 
 const pct=n=>(n/100).toFixed(2)+'%'
@@ -1332,8 +1367,8 @@ function profileView(){
  const p=Lab.profile(task.scores),i=Lab.types.indexOf(p.type)
  show(`<section class="panel"><span class="mark">${task.sample?'示例':'个人'}档案 / NO. ${i+1}</span><div class="two"><div><h2>${p.type}</h2><p>${descriptions[i]}</p><img width="70%" src="${mascot}" style="filter:hue-rotate(${i*23}deg)" alt=""></div><canvas id="radar" width="640" height="640" aria-label="行为雷达图"></canvas></div>
  <p>本次模型设定下，保持专注的概率为 ${Math.round(p.focus*100)}%，返工概率为 ${Math.round(p.rework*100)}%，最后两天效率${p.pressure>=0?'上升':'下降'} ${Math.round(Math.abs(p.pressure)*100)}%。</p>
- <small>问卷只为游戏设定参数，结果不代表心理测评。</small>
- <div class="actions"><button class="btn primary" onclick="projectDesk(task);pasteTasks()">输入任务或上传截图 ${arrow}</button><button onclick="setup()">单次模拟</button><button class="btn" onclick="card()">保存人格卡</button><button onclick="quiz(0,true)">重新测试</button></div></section>`)
+ <small>问卷用于设置模拟参数，结果仅供个人规划参考。</small>
+ <div class="actions"><button class="btn primary" onclick="projectDesk(task);pasteTasks()">输入任务或上传截图 ${arrow}</button><button onclick="setup()">单次模拟</button><button class="btn" onclick="card()">保存画像卡片</button><button onclick="quiz(0,true)">重新测试</button></div></section>`)
  let c=$('#radar').getContext('2d')
  c.translate(320,320);c.textAlign='center';c.font='bold 25px sans-serif'
  const pos=(j,r)=>[Math.sin(j*Math.PI/4)*r,-Math.cos(j*Math.PI/4)*r]
@@ -1352,17 +1387,20 @@ function card(){
  c.fillStyle='#fffdf6';c.fillRect(0,0,800,1050);c.textAlign='center'
  c.fillStyle='#b63a13';c.font='bold 30px sans-serif';c.fillText('DDL 人类行为研究所   /   '+(task.sample?'示例':'个人')+'档案',400,80)
  c.fillStyle='#20221d';c.font='bold 72px sans-serif';c.fillText(t,400,201)
- c.font='30px sans-serif';c.fillText(descriptions[Lab.types.indexOf(t)],400,272,730)
- c.drawImage($('#radar'),80,290);c.fillText('趣味模拟   ·   DDL LAB',400,992)
+ c.font='26px sans-serif'
+ const desc=descriptions[Lab.types.indexOf(t)],split=desc.indexOf('。')+1
+ c.fillText(desc.slice(0,split),400,249,730)
+ c.fillText(desc.slice(split),400,284,730)
+ c.drawImage($('#radar'),80,290);c.fillText('行为模拟   ·   DDL LAB',400,992)
  let a=document.createElement('a');a.href=el.toDataURL();a.download=t+'.png';a.click()
 }
 function setup(){
- show(`<form class="panel"><span class="mark">设置实验条件</span><h2>这次要赶什么？</h2>
- <div class="row comp"><button type="button" onclick="profileView()">${task.sample?'示例':'我的'}人格 · ${Lab.profile(task.scores).type} ↗</button><button type="button" onclick="quiz(0,true)">${task.sample?'自己测':'重测'}</button></div>
+ show(`<form class="panel"><span class="mark">设置实验条件</span><h2>要评估哪项任务？</h2>
+ <div class="row comp"><button type="button" onclick="profileView()">${task.sample?'示例':'我的'}画像 · ${Lab.profile(task.scores).type} ↗</button><button type="button" onclick="quiz(0,true)">${task.sample?'开始自测':'重测'}</button></div>
  <label>任务名称<input name="title" required maxlength="40" pattern=".*[^ ].*" value="${safe(task.name)}"></label>
  <div class="fields">${[['剩余天数','days',30],['每天可用小时','hours',24],['总工作量（小时）','work',9999]].map(([l,k,m])=>`<label>${l}<input name="${k}" required type="number" min="${k==='days'?1:0.5}" max="${m}" step="${k==='days'?1:0.5}" value="${task[k]}"></label>`).join('')}</div>
  <p class="note">剩余 1–30 天。总工作量按全程专注、不返工时所需的小时数估算。比如用 4 小时查资料、12 小时写报告，填 16。</p>
- <div class="actions"><button class="btn primary">启动 10,000 次模拟 ${arrow}</button><button type="button" onclick="home()">返回大厅</button></div></form>`)
+ <div class="actions"><button class="btn primary">启动 10,000 次模拟 ${arrow}</button><button type="button" onclick="home()">返回首页</button></div></form>`)
  $('form').onsubmit=e=>{
   e.preventDefault()
   const f=new FormData(e.target),name=f.get('title').trim()
@@ -1377,25 +1415,25 @@ function report(log=false){
  if(log){
  records.unshift({...task,rate:r.success,date:new Date().toLocaleString('zh-CN')});records=records.slice(0,20);save()
  }
- trials=[['原计划',r],['再摆烂一天',Lab.run(task,1)],['每天多做 1 小时',Lab.run({...task,hours:Math.min(task.hours+1,24)})],['精简 20% 工作量',Lab.run({...task,work:task.work*.8})]]
+ trials=[['原计划',r],['推迟一天开始',Lab.run(task,1)],['每天多做 1 小时',Lab.run({...task,hours:Math.min(task.hours+1,24)})],['精简 20% 工作量',Lab.run({...task,work:task.work*.8})]]
  if(task.hours===24)trials.splice(2,1)
- show(`<section class="section"><div class="row"><span class="mark">平行宇宙 / ${Lab.profile(task.scores).type}</span><button onclick="setup()">修改任务 ↗</button></div>
+ show(`<section class="section"><div class="row"><span class="mark">进度模拟 / ${Lab.profile(task.scores).type}</span><button onclick="setup()">修改任务 ↗</button></div>
  <h2 id="reportTitle">${safe(task.name)}</h2>
  <p style="margin-bottom:18px">${task.days} 天 · 每天 ${task.hours} 小时 · 共需 ${task.work} 小时 ${saved?'':'（未能保存到本机）'}</p>
  <div class="lab"><div class="dark"><div class="row"><strong id="scenario"></strong><span id="day"></span></div>
- <canvas id="map" width="1000" height="500" aria-label="一万个平行宇宙，点击任意点查看经历"></canvas>
- <div class="row"><button id="play" onclick="toggle()"></button><button onclick="pause();frame(task.days)">跳到结局 →</button></div>
+ <canvas id="map" width="1000" height="500" aria-label="一万次模拟，点击方块查看每日进度"></canvas>
+ <div class="row"><button id="play" onclick="toggle()"></button><button onclick="pause();frame(task.days)">查看最终结果 →</button></div>
  <input type="range" aria-label="观察天数" min="1" max="${task.days}" oninput="pause();frame(+this.value)">
  <div class="stats" id="stats"></div>
  <p class="note" id="legend"></p>
- <div class="row" style="margin-top:20px"><small>点选方块查看经历</small><button onclick="inspect(Math.floor(Math.random()*10000))">随机抽一个我 ↗</button></div></div>
- <div class="panel"><span class="mark">对照实验 / 终局</span><h3>换个决定，结局会怎样？</h3>
+ <div class="row" style="margin-top:20px"><small>点击方块查看每日进度</small><button onclick="inspect(Math.floor(Math.random()*10000))">随机查看一次模拟 ↗</button></div></div>
+ <div class="panel"><span class="mark">方案对比</span><h3>调整计划后，完成率会怎样变化？</h3>
  <p class="note">点击方案回放。右侧为按时完成率及相对原计划的百分点变化。</p>
  ${trials.map(([t,x],i)=>`<button class="row comp" style="width:100%" onclick="choose(${i})"><span>${t}</span><b>${pct(x.success)} ${i?'('+ (x.success>=r.success?'+':'')+((x.success-r.success)/100).toFixed(2)+')':''}</b></button>`).join('')}
  <p id="line"></p>
- <h3>科学摆烂计算器</h3><label>目标完成率<select onchange="rest(+this.value)">${[95,90,80,70,60,50].map(n=>`<option value="${n}">${n}%</option>`).join('')}</select></label><p id="rest"></p></div></div>
+ <h3>最晚开始时间</h3><label>目标完成率<select onchange="rest(+this.value)">${[95,90,80,70,60,50].map(n=>`<option value="${n}">${n}%</option>`).join('')}</select></label><p id="rest"></p></div></div>
  <details><summary>查看模拟假设及局限</summary>每个工作日效率在 65% 到 100% 之间随机波动，分心和返工分别乘以 0.55 和 0.7。前期开工延迟概率逐日下降，最后两天加入压力修正。各方案共享随机种子 ${task.seed}。所有系数为教学假设，模拟频率不代表现实保证。</details>
- <div class="actions"><button class="btn primary" onclick="task={...task,seed:Math.floor(Math.random()*4294967296)};report(true)">换一批平行宇宙</button><button class="btn" onclick="profileView()">查看人格</button><button class="btn" onclick="fromTrial(task)">加入联合排期</button><button onclick="historyView()">实验档案 →</button></div></section>`)
+ <div class="actions"><button class="btn primary" onclick="task={...task,seed:Math.floor(Math.random()*4294967296)};report(true)">重新模拟</button><button class="btn" onclick="profileView()">查看画像</button><button class="btn" onclick="fromTrial(task)">加入联合排期</button><button onclick="historyView()">实验档案 →</button></div></section>`)
  $('#map').onclick=e=>{
  const box=e.target.getBoundingClientRect()
  inspect(Math.min(99,Math.floor((e.clientY-box.top)*100/box.height))*100+Math.min(99,Math.floor((e.clientX-box.left)*100/box.width)))}
@@ -1405,13 +1443,13 @@ function rest(goal){
  let lo=0,hi=task.days
  if(trials[0][1].success<goal*100){$('#rest').textContent='原计划未达标。先试试减少工作量或增加可用时间。';return}
  while(hi-lo>1){let mid=(hi+lo)>>1;if(Lab.run(task,mid).success>=goal*100)lo=mid;else hi=mid}
- $('#rest').textContent='按原计划，开工前最多休息 '+lo+' 个整天。'+(lo?'第 '+(lo+1)+' 天记得开工。':'今天就动手吧。')
+ $('#rest').textContent=lo?'按当前目标，最晚可在第 '+(lo+1)+' 天开始。':'要达到目标完成率，建议今天开始。'
 }
 function choose(i){
  selected=i
  $('.dark #scenario').textContent=trials[i][0]
  const n=trials[i][1].success
- $('#line').textContent=trials[i][0]+'：'+n+' 个你按时交了。'+(n===10000?'全员幸存！':'剩下 '+(10000-n)+' 个正在组织语言。')
+ $('#line').textContent=trials[i][0]+' · 10,000 次模拟中，'+n.toLocaleString('zh-CN')+' 次按时完成，'+(10000-n).toLocaleString('zh-CN')+' 次未按时完成。'
  document.querySelectorAll('button.comp').forEach((el,j)=>el.style.color=i===j?'#b33813':'')
  pause();frame(1)
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&task.days>1)toggle()
@@ -1446,12 +1484,12 @@ function inspect(i){
  const [title,r]=trials[selected],finish=r.end[i],log=[]
  for(let j=0;j<(finish||task.days);j++){
  let k=i*task.days+j
- log.push(`<div class="row comp"><small>第 ${j+1} 天</small>${['主动休息','迟迟没开工','专注推进','被消息打断','返工修复','分心又返工'][r.events[k]]}<b>${finish===j+1?100:Math.min(99,Math.floor(r.progress[k]))}%</b></div>`)
+ log.push(`<div class="row comp"><small>第 ${j+1} 天</small>${['主动休息','尚未开始','专注推进','注意力分散','返工修复','分心并返工'][r.events[k]]}<b>${finish===j+1?100:Math.min(99,Math.floor(r.progress[k]))}%</b></div>`)
  }
- pop(`<span class="mark">宇宙 #${String(i+1).padStart(5,'0')}</span><h2>${finish?(finish===task.days?'压哨提交':'提前交卷'):'明日复明日'}</h2><p>${title} · 完整时间线</p>${log.join('')}<button onclick="modal.close();inspect((${i}+1)%10000)">下一个我 →</button>`)
+ pop(`<span class="mark">模拟 #${String(i+1).padStart(5,'0')}</span><h2>${finish?(finish===task.days?'截止当天完成':'提前完成'):'未按时完成'}</h2><p>${title} · 完整时间线</p>${log.join('')}<button onclick="modal.close();inspect((${i}+1)%10000)">下一次模拟 →</button>`)
 }
 function historyView(){
- show(`<section class="panel"><span class="mark">本机记录 / 最近 20 次</span><h2>实验档案</h2>${records.length?records.map((t,i)=>`<button class="record" onclick="task={...records[${i}]};report()"><span>${safe(t.name)}<br><small>${safe(t.date)} · ${Lab.profile(t.scores).type}</small></span><b>${pct(t.rate)} ↗</b></button>`).join(''):'<p>还没有实验记录，先让一万个你试一次。</p>'}<div class="actions"><button class="btn primary" onclick="quick()">新建实验</button>${records.length?'<button onclick="erase()">清空记录</button>':''}</div></section>`,2)
+ show(`<section class="panel"><span class="mark">本机记录 / 最近 20 次</span><h2>实验档案</h2>${records.length?records.map((t,i)=>`<button class="record" onclick="task={...records[${i}]};report()"><span>${safe(t.name)}<br><small>${safe(t.date)} · ${Lab.profile(t.scores).type}</small></span><b>${pct(t.rate)} ↗</b></button>`).join(''):'<p>完成首次模拟后，结果会显示在这里。</p>'}<div class="actions"><button class="btn primary" onclick="quick()">新建实验</button>${records.length?'<button onclick="erase()">清空记录</button>':''}</div></section>`,2)
 }
 function erase(){pop(`<h3>清空本机实验记录？</h3><p>清空后无法恢复。</p><button class="btn" onclick="records=[];save();historyView()">确认清空</button>`)}
 
@@ -1461,7 +1499,7 @@ function updateEvening(){
  const banner=$('#evening'),d=Planner.today()
  const count=workspace?.items.filter(p=>p.checked&&p.due>=d&&!p.logs?.[d]&&Planner.remaining(p)>0).length
  banner.hidden=!count||new Date().getHours()<20
- if(!banner.hidden&&banner.dataset.count!==String(count)){banner.dataset.count=String(count);banner.innerHTML=`<button onclick="projectDesk();checkIn()">今天辛苦了，还有 ${count} 个项目待确认。去收工 →</button>`}
+ if(!banner.hidden&&banner.dataset.count!==String(count)){banner.dataset.count=String(count);banner.innerHTML=`<button onclick="projectDesk();checkIn()">今天还有 ${count} 个项目待确认。记录进度 →</button>`}
 }
 loadDesk()
 updateEvening()
