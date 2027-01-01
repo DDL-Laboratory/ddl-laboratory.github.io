@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf9f3">
+<meta name="theme-color" content="#faf9f5">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
 <title>晚一天开工，会差多少？ · DDL Lab</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=">
@@ -96,10 +96,32 @@ footer{font-size:.78em;line-height:1.5;padding-block:.85em}.sample{font-size:.84
 figure{margin-top:1.3em}.choice small{font-size:0}.choice small .brief{font-size:12px}.choice strong{font-size:.92em}#graph{margin:.8em 0 .4em}.legend{gap:1em}.daynote{font-size:.84em}.links{gap:.75em}.link{font-size:.86em}dialog{padding:1.25em}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--paper:#faf9f5;--ink:#192d28;--green:#17594b;--orange:#ac4729;--rule:#d6dcd4;--sub:#56645f;--serif:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif}
+.brand span{font-size:.6em;letter-spacing:.02em}
+h1{margin-top:0;letter-spacing:-.035em}
+h1 span{color:inherit}
+.condition{font-size:1.04em}
+.condition b{font:500 1.1em Georgia,serif}
+.stathead{font-size:1em;font-weight:500}
+.rate{letter-spacing:-.045em;font-family:"Times New Roman",serif;font-variant-numeric:lining-nums tabular-nums}
+.graphTop h2{font-size:1.18em}
+.sample{color:var(--sub);border:none}
+.sample:hover{color:var(--tone)}
+.daynote{border-bottom:none}
+.choice{border-top:1px solid #c5cbc3;padding-left:.25em}
+.choice[aria-pressed=true]{border-color:var(--tone);box-shadow:inset 0 2px var(--tone);background:none}
+.choice[aria-pressed=true] .order{color:var(--tone)}
+.choice:hover{background:#efefe9}
+.choice small{margin-top:.22em}
+.order{font:italic 1.5em Georgia,serif}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:800px){.choice{padding-inline:.1em}.condition{font-size:.93em}}
+@media(max-width:490px){.summary h1{font-size:clamp(24px,7.35vw,35px)}.summary h1 span{display:inline}.condition{font-size:.89em}.stat{margin-top:1em}.daynote{padding-bottom:.45em}}
+@media(max-width:355px){.summary h1{font-size:7vw}.links{gap:.5em}.brand{font-size:19px}.link{font-size:12px}.legend{font-size:12px}}
 </style>
 <div class="wrap">
 <header>
-<div class="brand"><a href="./" title="返回 DDL Lab 首页" style="display:flex;align-items:center;gap:.4em;color:inherit;text-decoration:none"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=">DDL Lab</a><span>现代软件开发课程设计</span></div>
+<div class="brand"><a href="./" title="返回 DDL Lab 首页" style="display:flex;align-items:center;gap:.4em;color:inherit;text-decoration:none"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=">DDL Lab</a><span>现场实验</span></div>
 <div class="links">
 <button class="link" id="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>模拟说明</button>
 <button class="link" id="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg><span>全屏</span></button>
@@ -107,9 +129,9 @@ figure{margin-top:1.3em}.choice small{font-size:0}.choice small .brief{font-size
 </header>
 <main>
 <section class="summary">
-<div class="kicker">一份课程设计</div>
+
 <h1>晚一天开工，<br><span>会差多少？</span></h1>
-<div class="condition"><span>剩余 <b>7</b> 天</span><i></i><span>工作量 <b>16</b> 小时</span></div>
+<div class="condition"><span>距交课设还有 <b>7</b> 天</span><i></i><span>工作量 <b>16</b> 小时</span></div>
 <div class="stat" aria-live="polite" aria-atomic="true">
 <div class="stathead">模拟按时完成率</div>
 <div class="rate"><span id="rate">—</span><small>%</small></div>
@@ -117,8 +139,8 @@ figure{margin-top:1.3em}.choice small{font-size:0}.choice small .brief{font-size
 </div>
 </section>
 <figure>
-<div class="graphTop"><h2>七天里的任务进度</h2><button class="sample" id="sample" title="保持当前方案，查看下一次模拟"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5M4 14a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></svg>换一条轨迹</button></div>
-<div class="legend"><span id="trace">第 7 次模拟</span><span>另 120 条模拟轨迹</span></div>
+<div class="graphTop"><h2>每日进度</h2><button class="sample" id="sample" title="保持当前方案，查看下一次模拟"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5M4 14a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></svg>换一条轨迹</button></div>
+<div class="legend"><span id="trace">第 7 次模拟</span><span>其他 120 次模拟</span></div>
 <div id="graph" role="slider" tabindex="0" aria-label="选择日期查看当天进度" aria-valuemin="1" aria-valuemax="7" aria-valuenow="7">
 <svg id="chart" aria-hidden="true"></svg>
 </div>
@@ -128,15 +150,15 @@ figure{margin-top:1.3em}.choice small{font-size:0}.choice small .brief{font-size
 <nav class="topics" aria-label="切换实验方案">
 <button class="choice" aria-pressed="true"><span class="order">01</span><span><strong>原计划</strong><small>从今天起，<span class="brief">每天留 4 小时</span></small></span></button>
 <button class="choice" aria-pressed="false"><span class="order">02</span><span><strong>推迟一天</strong><small>从明天起，<span class="brief">每天留 4 小时</span></small></span></button>
-<button class="choice" aria-pressed="false"><span class="order">03</span><span><strong>推迟后加时</strong><small>从明天起，<span class="brief">每天留 5 小时</span></small></span></button>
+<button class="choice" aria-pressed="false"><span class="order">03</span><span><strong>推迟并加时</strong><small>从明天起，<span class="brief">每天留 5 小时</span></small></span></button>
 </nav>
-<footer><span>基于同一示例画像的 10,000 次模拟。结果用于比较方案，不能预测个人实际表现。</span><div class="guide"><kbd>←</kbd><kbd>→</kbd> 切换方案</div></footer>
+<footer><span>同一示例画像，每种方案模拟 10,000 次。结果仅供比较。</span><div class="guide"><kbd>←</kbd><kbd>→</kbd> 切换方案</div></footer>
 </div>
 <dialog id="detail" aria-labelledby="dialogtitle">
 <h2 id="dialogtitle">完成率是怎么算的？</h2>
 <p><b>固定条件</b>　同一份 16 小时的课设，距截止还有 7 天。采用快速体验的示例画像，八维得分依次为 50、50、75、60、70、25、60、50。</p>
 <p><b>逐日模拟</b>　浏览器调用 DDL Lab 的原始模拟代码。每一天都考虑启动延迟、分心、返工和临期效率。每种方案使用相同的随机种子 20261229，按同样的顺序抽取随机数。</p>
-<p><b>读图方法</b>　左侧比例为按时完成的次数除以 10,000。粗线是其中一次的累计进度，默认选择第 7 次，便于观察推迟开工的影响。细线展示另外 120 次。移动鼠标或点按图表可查看每天的状态。切换方案会保留同一条样本编号。</p>
+<p><b>读图方法</b>　按时完成率为按时完成的次数除以 10,000。粗线是其中一次的累计进度，默认选择第 7 次，便于观察推迟开工的影响。细线展示另外 120 次。移动鼠标或点按图表可查看每天的状态。切换方案会保留同一条样本编号。</p>
 <p id="detailCount"></p>
 <small>本页使用单项目模拟模型。运算全部在本机完成，无需联网或 AI 接口。按数字 1、2、3 可直接切换方案，按 R 回到初始状态。</small>
 <form method="dialog"><button autofocus>返回实验</button></form>
@@ -216,9 +238,9 @@ function show(n){
  const total=data[plan].success,prev=data[plan===2?1:0].success;
  $('rate').textContent=rate(total);
  $('result').innerHTML=[
-  '10,000 次中有 <strong>'+fmt(total)+'</strong> 次按时完成',
+  '10,000 次模拟中有 <strong>'+fmt(total)+'</strong> 次按时完成',
   '比原计划降低 <strong>'+rate(prev-total)+'</strong> 个百分点',
-  '比推迟后不加时高 <strong>'+rate(total-prev)+'</strong> 个百分点'
+  '比方案二提高 <strong>'+rate(total-prev)+'</strong> 个百分点'
  ][plan];
  $('detailCount').textContent='当前方案中，'+fmt(total)+' 次按时完成，'+fmt(10000-total)+' 次未按时完成。'+(plan===2?'即使晚一天开始，每天多留一小时后，模拟完成率仍比原计划高 '+rate(total-data[0].success)+' 个百分点。':'');
  draw();
