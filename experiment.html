@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>晚一天开工，会差多少？ · DDL Lab</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#faf9f3;--ink:#182e29;--sub:#55645e;--rule:#cdd5ca;--green:#006d59;--orange:#bc4824;--tone:var(--green);--soft:#dbeee5;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--serif:"Songti SC",STSong,"Noto Serif CJK SC","SimSun",serif;--text:clamp(15px,1.19vw,23px)}
+body{background:var(--paper);margin:0;font:var(--text)/1.55 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+body[data-plan="1"]{--tone:var(--orange);--soft:#fae5da}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #408ec1;outline-offset:4px}
+button:hover{color:var(--green)}
+button svg{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.wrap{width:min(89.5%,1780px);margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+header,footer,.links,.brand,.link,.graphTop,.sample,.guide,.result,.topics,.legend,.condition,.daynote{display:flex;align-items:center}
+header,footer,.graphTop,.daynote{justify-content:space-between}
+header{height:clamp(70px,10vh,135px);border-bottom:1px solid var(--rule)}
+.brand{font:bold 1.58em Georgia,serif;letter-spacing:-.04em;gap:.4em}
+.brand img{width:1.48em;height:1.48em}
+.brand span{letter-spacing:.08em;font:500 .57em var(--sans);color:var(--sub);border-left:1px solid var(--rule);padding-left:1.15em;margin-left:.45em}
+.links{gap:1.75em}
+.link{gap:.42em;font-size:.93em;color:var(--sub);padding-block:.48em}
+main{display:grid;grid-template-columns:42% 54%;gap:4%;align-items:center;flex:1;padding:4vh 0}
+.summary{padding:0 0 0 .12em}
+.kicker{font-weight:600;letter-spacing:.13em;color:var(--green);display:flex;align-items:center;gap:.7em}
+.kicker:before{content:"";width:1.9em;height:2px;background:currentColor}
+h1{font: bold clamp(40px,min(4.05vw,7.4vh),85px)/1.27 var(--serif);letter-spacing:.006em;margin:.34em 0 .36em}
+h1 span{color:var(--tone)}
+.condition{color:var(--sub);font-size:1.12em;margin:0;gap:.65em}
+.condition b{font:600 1.1em Arial;color:var(--ink)}
+.condition i{height:1em;width:1px;background:var(--rule)}
+.stat{margin:clamp(25px,5.1vh,80px) 0 0}
+.stathead{font-size:1.04em;font-weight:600}
+.rate{font:500 clamp(82px,min(8.35vw,14.1vh),168px)/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.056em;color:var(--tone);display:flex;align-items:baseline;font-variant-numeric:lining-nums tabular-nums;margin-block:.025em .08em}
+.rate small{font-size:.54em;margin-left:.1em}
+.result{font-size:1.09em;line-height:1.6;min-height:1.7em}
+.result strong{color:var(--tone);margin-inline:.28em;font-variant-numeric:tabular-nums}
+.num{font-family:Georgia,serif}
+figure{margin:0;min-width:0}
+.graphTop{gap:1em}
+.graphTop h2{margin:0;font-weight:600;font-size:1.27em}
+.sample{gap:.45em;color:var(--tone);font-size:.92em;border-bottom:1px dotted currentColor;padding:.22em 0}
+#graph{position:relative;margin:1.1em 0 .75em;outline-offset:.5em}
+#chart{width:100%;height:clamp(218px,min(38vh,26vw),550px);display:block;overflow:visible;touch-action:pan-y;cursor:crosshair}
+#chart text{font-family:Arial,var(--sans);font-size:clamp(13px,1.02vw,21px);fill:var(--sub)}
+.legend{font-size:.91em;color:var(--sub);gap:1.35em;margin-top:.75em}
+.legend span{display:flex;align-items:center;gap:.48em}
+.legend span:before{content:"";width:1.72em;border-top:3px solid var(--tone)}
+.legend span+span:before{border-top:2px solid var(--tone);opacity:.3}
+.daynote{border-block:1px solid var(--rule);padding:.78em 0;font-size:1em;color:var(--sub);gap:.5em}
+.daynote strong{color:var(--tone);font-weight:600}
+.daynote b{font-weight:600;color:var(--ink)}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25em}
+.choice{display:flex;align-items:center;text-align:left;gap:1.12em;padding:1em .95em;border-top:2px solid var(--rule);transition:background-color .18s ease;line-height:1.45}
+.choice:hover{background:#efefe7}
+.choice[aria-pressed=true]{border-color:var(--tone);background:var(--soft);color:var(--tone)}
+.order{font:italic 1.75em Georgia;color:var(--sub)}
+.choice[aria-pressed=true] .order{color:var(--tone)}
+.choice strong,.choice small{display:block}
+.choice strong{font-size:1.1em;font-weight:600}
+.choice small{font-size:.91em;color:var(--sub);margin-top:.1em}
+.choice[aria-pressed=true] small{color:inherit}
+footer{font-size:.85em;color:var(--sub);min-height:clamp(60px,9vh,115px);gap:1em}
+.guide{gap:.46em;white-space:nowrap}
+kbd{font:1em Arial;border:1px solid var(--rule);border-radius:4px;padding:.1em .35em;background:#fff}
+dialog{background:var(--paper);color:var(--ink);max-height:88vh;max-width:min(90vw,38em);padding:1.9em 2.15em;border:1px solid var(--rule);border-radius:.5em;box-shadow:0 20px 110px #0d282e30}
+dialog::backdrop{background:#0d252361}
+dialog h2{font-size:1.45em;margin:0}
+dialog p{line-height:1.78;margin:.8em 0}
+dialog button{padding:.5em 1em;background:var(--green);color:white;border-radius:.25em}
+dialog button:hover{color:white;background:var(--ink)}
+dialog small{font-size:.87em;color:var(--sub);display:block;margin-bottom:1.25em}
+dialog b{color:var(--green)}
+@media(max-width:1050px){.wrap{width:92%}.condition{font-size:1em}.choice{gap:.72em;padding:.88em .52em}.choice small{font-size:.87em}.result{font-size:1em}}
+@media(max-width:800px),(max-aspect-ratio: 9/10){
+.wrap{width:min(91%,650px)}header{height:65px}.brand span,.guide{display:none}.links{gap:.95em}.brand{font-size:1.39em}
+main{display:block;padding:1.6em 0 1em}.summary{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:.5em}
+.kicker,h1,.condition{grid-column:1}.kicker{font-size:.85em}
+h1{font-size:clamp(24px,5.4vw,40px);margin:.3em 0 .35em}
+.stat{grid-column:2;grid-row:1/4;margin:0;text-align:right;align-self:center}
+.stathead{font-size:.85em}.rate{font-size:clamp(40px,9.3vw,75px);justify-content:flex-end}
+.result{font-size:.82em;display:block;max-width:12em}.condition{font-size:.89em;gap:.4em}
+figure{margin-top:1.8em}.graphTop h2{font-size:1.05em}.legend{font-size:.85em}.daynote{font-size:.88em}
+#chart{height:clamp(182px,30vh,310px)}.topics{gap:.4em}.choice{display:block;text-align:center;padding:.68em .1em}.order{display:none}.choice strong{font-size:.98em}.choice small{font-size:.8em}
+footer{font-size:.78em;line-height:1.5;padding-block:.85em}.sample{font-size:.84em}
+}
+@media(max-width:490px){
+.summary{display:block}.kicker{display:none}main{padding-top:1.2em}h1{font-size:clamp(27px,7.1vw,35px);margin:0 0 .46em}h1 br{display:none}h1 span{display:block}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:.2em .9em;align-items:center;margin-top:1.3em;text-align:left}
+.rate{grid-row:1/3;font-size:14vw;margin:0;align-self:center}.stathead{grid-column:2;font-size:.91em;align-self:end}.result{font-size:.84em;align-self:start;max-width:none}
+figure{margin-top:1.3em}.choice small{font-size:0}.choice small .brief{font-size:12px}.choice strong{font-size:.92em}#graph{margin:.8em 0 .4em}.legend{gap:1em}.daynote{font-size:.84em}.links{gap:.75em}.link{font-size:.86em}dialog{padding:1.25em}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+<header>
+<div class="brand"><a href="./" title="返回 DDL Lab 首页" style="display:flex;align-items:center;gap:.4em;color:inherit;text-decoration:none"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=">DDL Lab</a><span>现代软件开发课程设计</span></div>
+<div class="links">
+<button class="link" id="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>模拟说明</button>
+<button class="link" id="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg><span>全屏</span></button>
+</div>
+</header>
+<main>
+<section class="summary">
+<div class="kicker">一份课程设计</div>
+<h1>晚一天开工，<br><span>会差多少？</span></h1>
+<div class="condition"><span>剩余 <b>7</b> 天</span><i></i><span>工作量 <b>16</b> 小时</span></div>
+<div class="stat" aria-live="polite" aria-atomic="true">
+<div class="stathead">模拟按时完成率</div>
+<div class="rate"><span id="rate">—</span><small>%</small></div>
+<div class="result" id="result"></div>
+</div>
+</section>
+<figure>
+<div class="graphTop"><h2>七天里的任务进度</h2><button class="sample" id="sample" title="保持当前方案，查看下一次模拟"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5M4 14a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></svg>换一条轨迹</button></div>
+<div class="legend"><span id="trace">第 7 次模拟</span><span>另 120 条模拟轨迹</span></div>
+<div id="graph" role="slider" tabindex="0" aria-label="选择日期查看当天进度" aria-valuemin="1" aria-valuemax="7" aria-valuenow="7">
+<svg id="chart" aria-hidden="true"></svg>
+</div>
+<figcaption class="daynote"><span id="event"></span><strong id="progress"></strong></figcaption>
+</figure>
+</main>
+<nav class="topics" aria-label="切换实验方案">
+<button class="choice" aria-pressed="true"><span class="order">01</span><span><strong>原计划</strong><small>从今天起，<span class="brief">每天留 4 小时</span></small></span></button>
+<button class="choice" aria-pressed="false"><span class="order">02</span><span><strong>推迟一天</strong><small>从明天起，<span class="brief">每天留 4 小时</span></small></span></button>
+<button class="choice" aria-pressed="false"><span class="order">03</span><span><strong>推迟后加时</strong><small>从明天起，<span class="brief">每天留 5 小时</span></small></span></button>
+</nav>
+<footer><span>基于同一示例画像的 10,000 次模拟。结果用于比较方案，不能预测个人实际表现。</span><div class="guide"><kbd>←</kbd><kbd>→</kbd> 切换方案</div></footer>
+</div>
+<dialog id="detail" aria-labelledby="dialogtitle">
+<h2 id="dialogtitle">完成率是怎么算的？</h2>
+<p><b>固定条件</b>　同一份 16 小时的课设，距截止还有 7 天。采用快速体验的示例画像，八维得分依次为 50、50、75、60、70、25、60、50。</p>
+<p><b>逐日模拟</b>　浏览器调用 DDL Lab 的原始模拟代码。每一天都考虑启动延迟、分心、返工和临期效率。每种方案使用相同的随机种子 20261229，按同样的顺序抽取随机数。</p>
+<p><b>读图方法</b>　左侧比例为按时完成的次数除以 10,000。粗线是其中一次的累计进度，默认选择第 7 次，便于观察推迟开工的影响。细线展示另外 120 次。移动鼠标或点按图表可查看每天的状态。切换方案会保留同一条样本编号。</p>
+<p id="detailCount"></p>
+<small>本页使用单项目模拟模型。运算全部在本机完成，无需联网或 AI 接口。按数字 1、2、3 可直接切换方案，按 R 回到初始状态。</small>
+<form method="dialog"><button autofocus>返回实验</button></form>
+</dialog>
+<noscript>请用启用 JavaScript 的浏览器打开本文件。</noscript>
+<script>
+// Paired trials: consume the same four draws on every calendar day, even after finishing.
+const Lab=(()=>{
+const axes=['启动力','自律性','专注力','抗压性','临期提速','打磨倾向','规划力','协作力']
+const types=[
+ "灵活起步型",
+ "反复修订型",
+ "临期集中型",
+ "临期精修型",
+ "慢热稳进型",
+ "稳步打磨型",
+ "后程提速型",
+ "后程精修型",
+ "快速起步型",
+ "边做边改型",
+ "短程冲刺型",
+ "集中修订型",
+ "持续推进型",
+ "分段精修型",
+ "稳进提速型",
+ "全程精修型"
+]
+function profile(s){
+ const [start,routine,focus,calm,boost,polish,plan,team]=s.map(x=>x/100)
+ const code=8*(start>=.5)+4*((routine+focus)>=1)+2*((calm+boost)>=1)+(polish>=.5)
+ return {type:types[code],delay:.72-.55*start-.12*plan,focus:.32+.4*focus+.25*routine,pressure:-.32+.3*calm+.4*boost,rework:.12+.35*polish+.16*(1-team)-.1*plan}
+}
+function run({days,hours,work,scores,seed=20261229},skip=0){
+ if(!Number.isInteger(days)||days<1||days>30||!(hours>0&&hours<=24&&work>0&&work<=9999)||!Number.isInteger(skip)||skip<0||skip>days||scores.length!==8||!scores.every(x=>x>=0&&x<=100))throw Error('参数超出范围')
+ const p=profile(scores),N=10000, end=new Uint8Array(N),counts=new Uint16Array(days+1)
+ const events=new Uint8Array(N*days),progress=new Float32Array(N*days)
+ const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+ for(let i=0;i<N;i++){
+  let done=0,started=false
+  for(let d=1;d<=days;d++){
+   const a=random(),b=random(),c=random(),e=random(),j=i*days+d-1
+   if(end[i]){events[j]=6;progress[j]=100;continue}
+   if(d<=skip) events[j]=0
+   else if(!started&&a<p.delay*(days-d)/Math.max(1,days-1)) events[j]=1
+   else{
+    started=true
+    const distracted=b>p.focus,redo=c<p.rework
+    done+=hours*(.65+.35*e)*(distracted?.55:1)*(redo?.7:1)*(d>days-2?1+p.pressure:1)
+    events[j]=2+Number(distracted)+2*Number(redo)
+   }
+   progress[j]=Math.min(100,done/work*100)
+   if(done>=work) end[i]=d
+  }
+  counts[end[i]]++
+ }
+ return {counts,end,events,progress,success:N-counts[0]}
+}
+return {run,profile,axes,types}
+})()
+if(typeof module!=='undefined')module.exports=Lab
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), choices=[...document.querySelectorAll('.choice')];
+const base={days:7,work:16,scores:[50,50,75,60,70,25,60,50],seed:20261229};
+const data=[[4,0],[4,1],[5,1]].map(([hours,skip])=>Lab.run({...base,hours},skip));
+const labels=['按计划休息','尚未开工','专注推进','分心','返工','分心并返工','已提前完成'];
+let plan=0,trial=6,day=7,geo;
+const fmt=n=>n.toLocaleString('en-US');
+const rate=n=>(n/100).toFixed(2);
+const chart=$('chart'),graph=$('graph'),detail=$('detail');
+function show(n){
+ plan=n;
+ document.body.dataset.plan=plan;
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===plan?'true':'false'));
+ const total=data[plan].success,prev=data[plan===2?1:0].success;
+ $('rate').textContent=rate(total);
+ $('result').innerHTML=[
+  '10,000 次中有 <strong>'+fmt(total)+'</strong> 次按时完成',
+  '比原计划降低 <strong>'+rate(prev-total)+'</strong> 个百分点',
+  '比推迟后不加时高 <strong>'+rate(total-prev)+'</strong> 个百分点'
+ ][plan];
+ $('detailCount').textContent='当前方案中，'+fmt(total)+' 次按时完成，'+fmt(10000-total)+' 次未按时完成。'+(plan===2?'即使晚一天开始，每天多留一小时后，模拟完成率仍比原计划高 '+rate(total-data[0].success)+' 个百分点。':'');
+ draw();
+}
+function draw(){
+ const w=chart.clientWidth,h=chart.clientHeight, small=w<450;
+ if(w<1||h<1)return;
+ const right=w-17,left=small?46:Math.max(54,w*.088),top=16,bottom=h-34;
+ const x=i=>left+i*(right-left)/7,y=p=>bottom-p*(bottom-top)/100;
+ geo={x,y,left,right,top,bottom};
+ const pos=(i,d)=>data[plan].progress[i*7+d-1];
+ const path=i=>{
+  let s='M'+left+' '+bottom;
+  for(let d=1;d<=7;d++)s+='L'+x(d).toFixed(2)+' '+y(pos(i,d)).toFixed(2);
+  return s
+ };
+ let svg='';
+ for(let p=0;p<=100;p+=25){
+  svg+='<line x1="'+left+'" y1="'+y(p)+'" x2="'+right+'" y2="'+y(p)+'" stroke="'+(p%100===0?'#abbab2':'#d9dfd9')+'" stroke-dasharray="'+(p%100===0?'none':'4 5')+'"/><text text-anchor="end" x="'+(left-10)+'" y="'+(y(p)+5)+'">'+p+'%</text>';
+ }
+ for(let d=1;d<=7;d++)svg+='<text text-anchor="middle" x="'+x(d)+'" y="'+(bottom+25)+'">'+(small?d+'日':'第'+d+'天')+'</text>';
+ // Spread the background sample across the entire simulation. Exclude the selected trial.
+ let count=0;
+ for(let i=0;count<120;i++){
+   const j=30+83*i;
+   if(j===trial)continue;
+   svg+='<path d="'+path(j)+'" stroke="var(--tone)" stroke-width="1.1" stroke-opacity=".105" fill="none"/>';
+   count++
+ }
+ svg+='<path d="'+path(trial)+'" fill="none" stroke="var(--paper)" stroke-width="7" stroke-linejoin="round"/><path d="'+path(trial)+'" fill="none" stroke="var(--tone)" stroke-width="3.6" stroke-linejoin="round"/>';
+ for(let d=1;d<=7;d++)svg+='<circle cx="'+x(d)+'" cy="'+y(pos(trial,d))+'" r="4.6" stroke="var(--tone)" stroke-width="2.5" fill="var(--paper)"/>';
+ chart.innerHTML=svg+'<line id="cursor" stroke="var(--tone)" stroke-dasharray="3 4" opacity=".5"/><circle r="11" fill="var(--tone)" opacity=".17" id="halo"/><circle r="5.5" fill="var(--tone)" id="dot"/>';
+ $('trace').textContent='第 '+fmt(trial+1)+' 次模拟';
+ inspect(day)
+}
+function set(id,obj){for(const [k,v] of Object.entries(obj))$(id).setAttribute(k,v)}
+function inspect(d){
+ if(!geo)return;
+ day=Math.max(1,Math.min(7,d));
+ const item=data[plan], index=trial*7+day-1,p=item.progress[index],event=item.events[index];
+ const cx=geo.x(day),cy=geo.y(p);
+ set('cursor',{x1:cx,x2:cx,y1:cy,y2:geo.bottom});
+ set('halo',{cx,cy});set('dot',{cx,cy});
+ const text=item.end[trial]===day?'当天完成':labels[event];
+ $('event').innerHTML='<b>第 '+day+' 天</b>　'+text;
+ $('progress').textContent='累计进度 '+(p>=100?'100':p<=0?'0':(Math.floor(p*10)/10).toFixed(1))+'%';
+ set('graph',{'aria-valuenow':day,'aria-valuetext':'第 '+day+' 天，'+text+'，'+$('progress').textContent})
+}
+function pointer(e){
+ const r=chart.getBoundingClientRect();
+ inspect(Math.round((e.clientX-r.left-geo.left)*7/(geo.right-geo.left)))
+}
+chart.onpointermove=e=>{if(e.pointerType==='mouse')pointer(e)};
+chart.onpointerdown=e=>{
+ if(e.pointerType==='mouse')e.preventDefault();
+ pointer(e)
+};
+chart.onpointerleave=e=>{if(e.pointerType==='mouse')inspect(7)};
+choices.forEach((b,i)=>b.onclick=()=>{day=7;show(i)});
+$('sample').onclick=()=>{trial=(trial+1)%10000;day=7;draw()};
+$('about').onclick=()=>detail.showModal();
+detail.onclick=e=>{if(e.target===detail){const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close()}};
+const full=$('full');
+if(!document.fullscreenEnabled)full.hidden=true;
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.hidden=true}};
+document.onfullscreenchange=()=>full.lastElementChild.textContent=document.fullscreenElement?'退出全屏':'全屏';
+document.addEventListener('keydown',e=>{
+ if(detail.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='r'||e.key==='R'){trial=6;day=7;show(0);return}
+ if(['1','2','3'].includes(e.key)){day=7;show(Number(e.key)-1);return}
+ const delta={ArrowLeft:-1,ArrowRight:1,PageUp:-1,PageDown:1}[e.key];
+ if(!delta)return;
+ e.preventDefault();
+ if(e.target===graph&&graph.matches(':focus-visible')&&e.key.startsWith('Arrow')){inspect(day+delta);return}
+ day=7;show((plan+delta+3)%3);
+});
+show(0);
+new ResizeObserver(draw).observe(chart);
+
+</script>
+</html>
