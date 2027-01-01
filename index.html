@@ -194,8 +194,13 @@ input[type=range]{accent-color:#cd4820;cursor:pointer;padding:5px 0}
 .photoBox input{width:100%;font-size:14px}
 #photoPreview img{display:block;max-width:100%;max-height:180px;margin:8px auto}
 .estimate{font-weight:700}
+
+nav .liveDemo{color:#086352;text-decoration:none;font-weight:650;white-space:nowrap}
+nav .liveDemo:hover,nav .liveDemo:focus-visible{color:#bc3d17;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:761px) and (max-width:1050px){header nav{gap:1.55vw;font-size:15px}header .brand{font-size:19px}header .guide{padding:5px 9px}}
+@media(max-width:345px){header nav{font-size:13px;gap:2px}}
 </style>
-<body><header><div class="row wrap"><button class="brand" onclick="home()"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=" alt="">DDL 人类行为研究所</button><nav><button onclick="home()">首页</button><button onclick="catalog()">行为类型</button><button onclick="historyView()">实验档案</button><button onclick="projectDesk()">我的日程</button></nav><button class="guide" onclick="guide()">使用说明 <b>?</b></button></div></header>
+<body><header><div class="row wrap"><button class="brand" onclick="home()"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=" alt="">DDL 人类行为研究所</button><nav><button onclick="home()">首页</button><button onclick="catalog()">行为类型</button><button onclick="historyView()">实验档案</button><button onclick="projectDesk()">我的日程</button><a class="liveDemo" href="./experiment.html" target="_blank" rel="noopener">现场实验</a></nav><button class="guide" onclick="guide()">使用说明 <b>?</b></button></div></header>
 <aside id="evening" class="wrap" hidden></aside><main class="wrap"><div class="panel"><h2>正在打开实验大厅…</h2><p>如果一直停在这里，请从右上角菜单选择在浏览器打开，或复制网址到 Safari、Chrome。</p></div></main><dialog><button id="close" aria-label="关闭" onclick="this.parentElement.close()">×</button><article></article></dialog>
 <footer class="wrap row"><span>DDL LAB &nbsp; / &nbsp; EST. 2026</span><span>仅供行为模拟 · 数据保存在本机</span></footer>
 <script>// Paired trials: consume the same four draws on every calendar day, even after finishing.
