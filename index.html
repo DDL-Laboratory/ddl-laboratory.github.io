@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf8ee"><title>DDL 人类行为研究所 · 任务进度模拟器</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9f5"><title>DDL 人类行为研究所 · 任务进度模拟器</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo="><style>*{box-sizing:border-box}
 :root{--ink:#1b201d;--pop:#ff6034;--paper:#faf8ef;--green:#a4e1c8;--line:#cccbbf}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 'PingFang SC','Microsoft Yahei',sans-serif;min-height:100svh;display:flex;flex-direction:column}
@@ -199,10 +199,113 @@ nav .liveDemo{color:#086352;text-decoration:none;font-weight:650;white-space:now
 nav .liveDemo:hover,nav .liveDemo:focus-visible{color:#bc3d17;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:761px) and (max-width:1050px){header nav{gap:1.55vw;font-size:15px}header .brand{font-size:19px}header .guide{padding:5px 9px}}
 @media(max-width:345px){header nav{font-size:13px;gap:2px}}
+/* DDL Lab · shared typography, navigation and task controls */
+:root{--paper:#faf9f5;--ink:#192d28;--pop:#17594b;--line:#d6dcd4;--green:#b9e2cf;--muted:#56645f;--serif:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body:before,.mark:before,.guide b{display:none}
+button,.btn{font-weight:550}
+button:hover,nav .liveDemo:hover,nav .liveDemo:focus-visible{color:var(--pop)}
+:focus-visible{outline:3px solid #55987c;outline-offset:4px}
+header{border-bottom:1px solid var(--line)}
+header .row{height:80px}
+header .brand{font:700 27px Georgia,serif;letter-spacing:-1px;gap:10px}
+.brand img{width:34px}
+header nav{gap:clamp(20px,3vw,46px)}
+header nav button,header nav .liveDemo,.guide{font-size:15px;font-weight:450;color:#495650;white-space:nowrap}
+header nav .liveDemo{text-decoration:none}
+.liveDemo svg{vertical-align:-1px;margin-left:3px;width:13px;height:13px;stroke-width:1.6}
+header nav .active{color:var(--pop);font-weight:650}
+nav .active:after{height:2px;bottom:-9px;background:var(--pop);transform:none}
+.guide{padding:6px 0;border:none;gap:6px}
+.guide svg,.liveDemo svg,.shortcuts svg{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.guide svg{width:18px;height:18px;stroke-width:1.6}
+footer.wrap{font-size:13px;font-family:inherit;line-height:1.6;letter-spacing:.01em;color:#69716c;border-top:none;margin-top:0;padding:22px 0 26px}
+.mark{font:550 14px/1.6 sans-serif;font-family:inherit;letter-spacing:.04em;color:var(--pop)}
+h2,h3{font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(24px,2.35vw,34px);line-height:1.5}
+.btn,.panel,dialog,.tile,.option,.record,.priorityBox,.orbit,.recap{box-shadow:none;border:1px solid var(--line);background:#fffefa}
+.panel,dialog,.tile,.priorityBox,.orbit,.dark,.orbInfo,.recap{border-radius:10px}
+.btn,.option,.record,.closeOptions button{border-radius:6px}
+.btn{font-size:16px;padding:10px 18px;border-color:#a1afa5;transition:background .16s,color .16s}
+.btn svg{width:19px;height:19px;stroke-width:1.65}
+.btn:hover,.option:hover,.record:hover,.tile:hover{transform:none;border-color:var(--pop);color:var(--pop);background:#f0f5ee}
+.btn:active{transform:none}
+.primary,.pasteLaunch{background:var(--pop);color:white;border-color:var(--pop)}
+.primary:hover,.pasteLaunch:hover{background:#0e4439;color:white}
+.option b{font:500 19px Georgia,serif;color:var(--pop)}
+.track{height:4px;background:#e5e9e3}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,#pasteText{border:1px solid #b9c4bb;background:#fff;color:var(--ink)}
+input[type=range]{accent-color:var(--pop)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pop);outline-offset:1px}
+.dark,.orbInfo{background:#173730}
+.dark .btn:not(.primary):not(.pasteLaunch){color:var(--ink)}
+.dark button:not(.btn):hover,.orbInfo button:hover{color:#c8efda}
+.dark .mark{color:#e1eee7}
+.dark .btn.primary{background:#c0e7d6;border-color:#c0e7d6;color:#143c31}
+.dark .btn.primary:enabled:hover{background:#e1f4ea}
+@media(min-width:761px) and (max-height:770px){.shortcuts{padding-block:23px}footer.wrap{padding:16px 0 18px}.intro{min-height:calc(100svh - 248px)}}
+dialog{box-shadow:0 14px 70px #14271e18}
+dialog::backdrop{background:#112a2466}
+.tile{padding:18px;display:flex;flex-direction:column;gap:9px}
+.tile small{font:italic 17px Georgia,serif;color:var(--pop)}
+.tile span{font-size:14px;color:var(--muted);font-weight:400;line-height:1.7}
+.tile strong{font-size:20px;font-weight:600}
+#close{font-weight:400}
+.intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:clamp(30px,5.7vh,95px) 0;min-height:clamp(428px,calc(100svh - 304px),780px)}
+.lead{padding-left:2.5%}
+.intro h1{font:700 clamp(50px,min(5.55vw,9.15vh),82px)/1.24 var(--serif);letter-spacing:-.045em;-webkit-text-stroke:0;margin:0 0 .32em}
+.intro p{font-size:clamp(16px,1.31vw,19px);color:var(--muted);line-height:1.9;max-width:23em;text-wrap:pretty}
+.intro img{display:block;width:min(84%,51vh,470px);height:auto;justify-self:center;mix-blend-mode:multiply;filter:saturate(.84)}
+.intro .actions{margin-top:clamp(25px,4vh,44px);gap:30px}
+.intro .btn{min-height:50px;gap:26px;padding-inline:24px}
+.try{border-bottom:1px solid #97a89e;font-size:15px;padding:3px 0;border-radius:0}
+.try:hover{border-color:currentColor}
+.shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding-block:clamp(26px,4.3vh,46px)}
+.shortcuts button{display:flex;align-items:center;text-align:left;gap:clamp(14px,1.55vw,24px);padding:4px clamp(22px,3vw,44px);font-size:18px;font-weight:600}
+.shortcuts button:first-child{padding-left:4%}
+.shortcuts button:last-child{padding-right:4%}
+.shortcuts button+button{border-left:1px solid var(--line)}
+.shortcuts svg{flex:none;width:26px;height:26px;stroke-width:1.45;color:var(--pop)}
+.shortcuts svg:last-child{margin-left:auto;width:19px;height:19px;color:#62746b;transition:transform .2s}
+.shortcuts button:hover svg:last-child{color:var(--pop);transform:translateX(4px)}
+.shortcuts small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:2px}
+@media(max-width:1000px){
+header nav{gap:18px}.shortcuts button{padding-inline:17px;font-size:16px;gap:12px}.shortcuts small{font-size:13px}.shortcuts svg{width:23px;height:23px}
+.intro p{max-width:21em}.intro img{width:89%}
+}
+@media(max-width:840px){.shortcuts svg:last-child{display:none}}
+@media(max-width:760px){
+header .row{height:auto;gap:12px;padding:16px 0 12px}
+header .brand{font-size:23px;gap:8px}.brand img{width:31px}
+header nav{gap:4px;justify-content:space-between}
+header nav button,header nav .liveDemo,.guide{font-size:14px}
+nav button{padding:4px 0}nav .active:after{bottom:-2px}
+.guide svg{width:16px;height:16px}
+.wrap{width:90%}
+.intro{min-height:0;padding:42px 0 36px;grid-template-columns:55% 45%}
+.intro h1{font-size:clamp(36px,6.6vw,49px)}
+.intro p{font-size:15px}.lead{padding:0}
+.intro .actions{gap:18px;margin-top:22px}.intro .btn{min-height:45px;font-size:15px;padding-inline:17px;gap:15px}
+.shortcuts{display:block;padding:0}
+.shortcuts button,.shortcuts button:first-child,.shortcuts button:last-child{width:100%;padding:17px 2px;gap:18px}
+.shortcuts button+button{border-left:0;border-top:1px solid var(--line)}
+.shortcuts svg:last-child{display:block}.shortcuts small{margin-top:0}
+footer.wrap{font-size:12px;gap:4px 10px;padding-block:20px}
+.tile{padding:13px}.tile span{font-size:13px}.tile strong{font-size:17px}
+}
+@media(max-width:590px){
+.intro{display:block;position:relative;padding:38px 0 32px}.intro h1{font-size:clamp(33px,8.9vw,50px);margin-bottom:24px}
+.intro img{position:absolute;width:37%;right:0;top:24px;max-height:128px;object-fit:contain;object-position:right center}
+.intro p{font-size:15px;max-width:27em;line-height:1.8}
+.intro .actions{gap:24px}
+.intro .btn{padding-inline:20px;min-height:46px}
+}
+@media(max-width:375px){header nav button,header nav .liveDemo{font-size:13px}.liveDemo svg{display:none}.intro img{width:32%;top:39px}.intro h1{font-size:9vw}}
+@media(prefers-reduced-motion:reduce){.shortcuts svg:last-child,.btn{transition:none}}
 </style>
-<body><header><div class="row wrap"><button class="brand" onclick="home()"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=" alt="">DDL 人类行为研究所</button><nav><button onclick="home()">首页</button><button onclick="catalog()">行为类型</button><button onclick="historyView()">实验档案</button><button onclick="projectDesk()">我的日程</button><a class="liveDemo" href="./experiment.html" target="_blank" rel="noopener">现场实验</a></nav><button class="guide" onclick="guide()">使用说明 <b>?</b></button></div></header>
+<body><header><div class="row wrap"><button class="brand" onclick="home()"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=" alt="">DDL Lab</button><nav><button onclick="home()">首页</button><button onclick="catalog()">行为类型</button><button onclick="historyView()">实验档案</button><button onclick="projectDesk()">我的日程</button><a class="liveDemo" href="./experiment.html" target="_blank" rel="noopener">现场实验<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav><button class="guide" onclick="guide()"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.7a2.45 2.45 0 1 1 4 1.9Q10 10.4 10 11.5M10 14h.01"/></svg>使用说明</button></div></header>
 <aside id="evening" class="wrap" hidden></aside><main class="wrap"><div class="panel"><h2>正在打开实验大厅…</h2><p>如果一直停在这里，请从右上角菜单选择在浏览器打开，或复制网址到 Safari、Chrome。</p></div></main><dialog><button id="close" aria-label="关闭" onclick="this.parentElement.close()">×</button><article></article></dialog>
-<footer class="wrap row"><span>DDL LAB &nbsp; / &nbsp; EST. 2026</span><span>仅供行为模拟 · 数据保存在本机</span></footer>
+<footer class="wrap row"><span>DDL 人类行为研究所</span><span>日程保存在本机，模拟结果仅供参考</span></footer>
 <script>// Paired trials: consume the same four draws on every calendar day, even after finishing.
 const Lab=(()=>{
 const axes=['启动力','自律性','专注力','抗压性','临期提速','打磨倾向','规划力','协作力']
@@ -866,7 +969,7 @@ function projectDesk(source){
  const now=Planner.today()
  items.forEach(p=>{if(p.due<now)p.checked=false})
  show(`<section class="section joint">
- <span class="mark">实验 002 / 联合排期</span>
+ <span class="mark">联合排期</span>
  <h2>多项目日程</h2>
  <p>勾选项目，共用每天的时间。记录进度后自动重算概率，更新剩余日程。</p>
  <div class="lab" style="margin-top:22px"><div class="panel">
@@ -1305,12 +1408,19 @@ function show(html,nav=0){
 }
 function pop(html){$('article').innerHTML=html;modal.showModal();modal.scrollTop=0}
 function guide(){pop(`<h2>使用说明</h2><p>花约 3 分钟回答 20 道题，或使用示例档案快速体验。所有答案都在当前浏览器处理。联合排期支持多个项目，勾选项目后可登记今日完成量。每天登记有效工时，系统会按剩余工作量和剩余天数更新计划。</p><p>输入总工作量和每天可用时间，查看一万次模拟的进度变化。点阵中每个方块代表一条时间线，点击即可查看当天发生了什么。</p><p>在方案对比中，每次只调整一个条件。各方案使用同一组随机数，方便比较按时完成率。</p><p>模拟结果仅供规划参考，实际进度可能不同。最近 20 次实验保存在本机，可在实验档案里清除。</p>`)}
-function home(){show(`<section class="hero"><div><span class="mark">实验 001 &nbsp; / &nbsp; DDL 任务进度模拟器</span>
-<h1>按时完成，<br><em>有多大把握？</em></h1>
-<p>结合你的工作习惯和可用时间，<br>用 10,000 次模拟比较不同计划的完成率。</p>
-<div class="actions"><button class="btn primary" onclick="quiz(0,true)">开始自测 ${arrow}</button><button class="btn" onclick="quick()">${icon('M13 2 4 14h7l-1 8 10-13h-8z')} 快速体验</button></div><button class="jointLink" onclick="projectDesk();pasteTasks()">粘贴待办或上传截图 →</button><br><button class="jointLink" onclick="projectDesk();document.querySelector('#deskMatrix').scrollIntoView()">查看任务优先级变化 ↘</button><br><button class="jointLink" onclick="projectDesk();checkIn()">记录今日进度 →</button></div>
-<img src="${mascot}" alt="戴着 DDL 头带的小猫在闹钟旁打字"></section>
-<section class="flow">${['了解工作习惯','估算完成率','生成日程','更新进度'].map((s,i)=>`<div class="step">${icon(['M9 5H5v17h14V5h-4M9 2h6v5H9zM8 13l3 3 5-6','M3 5h18v15H3zM9 9a2 2 0 1 0 .01 0M6 17q3-6 6 0m3-7h3m-3 4h3','M12 2a10 10 0 1 0 .01 0M12 2c-6 5-6 15 0 20 6-5 6-15 0-20M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0','M12 22v-6q0-5-8-11m0 6V4h6m2 12q0-5 8-11m-6-1h6v7'][i])}<div><small>STEP 0${i+1}</small><strong>${s}</strong></div></div>`).join('')}</section>`)}
+function home(){show(`<section class="intro">
+<div class="lead">
+<h1>按时完成，<br>有多大把握？</h1>
+<p>花 3 分钟做个自测，再填上任务量。<br>看看最晚哪天开工，每天要做多少。</p>
+<div class="actions"><button class="btn primary" onclick="quiz(0,true)">开始自测 ${arrow}</button><button class="try" onclick="quick()">用示例体验</button></div>
+</div>
+<img src="${mascot}" alt="戴着 DDL 头带的小猫在闹钟旁打字">
+</section>
+<section class="shortcuts" aria-label="日程快捷操作">
+<button onclick="projectDesk();pasteTasks()">${icon('M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6ZM14 3v6h6M8 12h8M8 16h5')}<span>导入任务<small>粘贴待办或上传截图</small></span>${arrow}</button>
+<button onclick="projectDesk();document.querySelector('#deskMatrix').scrollIntoView()">${icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}<span>查看优先级<small>按重要性和紧迫性排序</small></span>${arrow}</button>
+<button onclick="projectDesk();checkIn()">${icon('M7 2v4m10-4v4M3 9h18M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM8 15l3 3 5-6')}<span>记录今日进度<small>更新剩余任务和日程</small></span>${arrow}</button>
+</section>`)}
 const questions=[
  "周一收到下周要交的课程设计，你通常先做什么？|当天就试做一个最小示例|晚上列出大纲|等小组讨论后再动手|下周再开始",
  "如果计划每天学习两小时，一周里你通常能坚持几天？|七天|五到六天|两到四天|一天或更少",
@@ -1363,14 +1473,14 @@ function quiz(i,reset=false){
 }
 function defaults(){return {name:'现代软件开发课程设计',work:16,hours:4,days:7,sample:true,seed:20261229,scores:[50,50,75,60,70,25,60,50]}}
 function quick(){task=defaults();setup()}
-function catalog(){show(`<section class="section"><span class="mark">WORK STYLES</span><h2>16 种工作习惯</h2><p>选择一种类型，了解常见行为和计划建议。</p><br><div class="grid">${Lab.types.map((t,i)=>`<button class="tile" onclick="typeInfo(${i})"><small>NO. ${String(i+1).padStart(2,'0')}</small><img style="filter:hue-rotate(${i*23}deg)" src="${mascot}" alt="">${t}</button>`).join('')}</div></section>`,1)}
+function catalog(){show(`<section class="section"><h2>16 种工作习惯</h2><p>选择一种类型，了解常见行为和计划建议。</p><br><div class="grid">${Lab.types.map((t,i)=>`<button class="tile" onclick="typeInfo(${i})"><small>${String(i+1).padStart(2,'0')}</small><strong>${t}</strong><span>${descriptions[i].split('。')[0]}。</span></button>`).join('')}</div></section>`,1)}
 function typeInfo(i){pop(`<span class="mark">档案 ${i+1}</span><h2>${Lab.types[i]}</h2><p>${descriptions[i]}</p><p>${[i&8?'主动开工':'慢热开工',i&4?'稳定专注':'状态波动',i&2?'压力驱动':'偏爱宽松节奏',i&1?'重视细节':'优先交付'].join(' · ')}</p><p>${i&8?'先确定第一版的目标，':'先安排十分钟完成第一步，'}${i&1?'为修改预留固定时间。':'最后留出一轮验收时间。'}</p><button class="btn primary" onclick="quiz(0,true)">开始自测</button>`)}
 home()
 
 const pct=n=>(n/100).toFixed(2)+'%'
 function profileView(){
  const p=Lab.profile(task.scores),i=Lab.types.indexOf(p.type)
- show(`<section class="panel"><span class="mark">${task.sample?'示例':'个人'}档案 / NO. ${i+1}</span><div class="two"><div><h2>${p.type}</h2><p>${descriptions[i]}</p><img width="70%" src="${mascot}" style="filter:hue-rotate(${i*23}deg)" alt=""></div><canvas id="radar" width="640" height="640" aria-label="行为雷达图"></canvas></div>
+ show(`<section class="panel"><span class="mark">${task.sample?'示例':'个人'}档案 · ${i+1} / 16</span><div class="two"><div><h2>${p.type}</h2><p>${descriptions[i]}</p></div><canvas id="radar" width="640" height="640" aria-label="行为雷达图"></canvas></div>
  <p>本次模型设定下，保持专注的概率为 ${Math.round(p.focus*100)}%，返工概率为 ${Math.round(p.rework*100)}%，最后两天效率${p.pressure>=0?'上升':'下降'} ${Math.round(Math.abs(p.pressure)*100)}%。</p>
  <small>问卷用于设置模拟参数，结果仅供个人规划参考。</small>
  <div class="actions"><button class="btn primary" onclick="projectDesk(task);pasteTasks()">输入任务或上传截图 ${arrow}</button><button onclick="setup()">单次模拟</button><button class="btn" onclick="card()">保存画像卡片</button><button onclick="quiz(0,true)">重新测试</button></div></section>`)
